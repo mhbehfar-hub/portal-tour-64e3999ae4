@@ -1,0 +1,719 @@
+
+    :root {
+        --portal-glass-wallpaper:
+            radial-gradient(ellipse at 6% 3%, var(--daylight-0, #c5bafa) 0, transparent 47%),
+            radial-gradient(ellipse at 92% 17%, var(--daylight-1, #b4d7ff) 0, transparent 49%),
+            radial-gradient(ellipse at 8% 83%, var(--daylight-2, #c2e9ef) 0, transparent 45%),
+            linear-gradient(135deg, var(--daylight-3, #f1eaff) 0%, var(--daylight-4, #e8efff) 56%, var(--daylight-5, #f6f7ff) 100%);
+        --portal-glass-surface: rgba(248, 251, 255, .9);
+        --portal-glass-translucent: rgba(245, 249, 255, .56);
+        --portal-glass-edge: rgba(255, 255, 255, .92);
+        --portal-glass-elevation: 0 16px 38px rgba(34, 55, 116, .11), inset 0 1px 0 #fff;
+        --portal-glass-welcome: linear-gradient(120deg, #a5bdfa 0%, #c7d9ff 38%, #f1f5ff 75%, #f6f9ff 100%);
+        --portal-glass-orb-upper: radial-gradient(ellipse at 52% 56%, #e9f8ff 4%, #d2e8ff 35%, #86bbff 67%, #c8c0ff 80%);
+        --portal-glass-orb-lower: linear-gradient(135deg, #ebfaff 10%, #a4d5fc 46%, #bac1ff 82%);
+        --portal-glass-orb-shadow-upper: inset 18px -18px 60px #7f7fec90, 0 28px 95px #6463f55e;
+        --portal-glass-orb-shadow-lower: inset 0 1px 2px #fff, 0 -12px 38px #7968d754;
+        --portal-glass-primary: linear-gradient(180deg, #2e5ccc, #2044ae);
+        --portal-glass-primary-shadow: 0 6px 16px #2c4dbe3d, inset 0 1px 0 #ffffff46;
+        --portal-glass-stat-1-bg: #e3edff; --portal-glass-stat-1-ink: #2b54b3;
+        --portal-glass-stat-2-bg: #dcf4f3; --portal-glass-stat-2-ink: #236670;
+        --portal-glass-stat-3-bg: #eee5ff; --portal-glass-stat-3-ink: #6942ac;
+        --portal-glass-stat-4-bg: #f9e6ef; --portal-glass-stat-4-ink: #8b3c67;
+    }
+
+
+@media screen {
+    html[data-portal-appearance=glass] {
+        --glass-ink: #172646;
+        --glass-muted: #435471;
+        --glass-action: #2854bd;
+        --glass-action-hover: #2046a9;
+        --glass-line: #cbd7ed;
+        --glass-focus: #254fc5;
+        --glass-app: var(--portal-glass-wallpaper);
+        --glass-panel: var(--portal-glass-surface);
+        --glass-frost: var(--portal-glass-surface);
+        --glass-inset: var(--portal-glass-elevation);
+        --glass-window-background: var(--glass-frost);
+        --glass-window-filter: none;
+        --glass-backdrop-filter: blur(5px);
+        --glass-action-size: 36px;
+        --glass-action-radius: 999px;
+        --glass-action-gap: 8px;
+        --glass-ribbon-surface: #eff1f4;
+        --glass-ribbon-height: var(--portal-panel-toolbar-height, 50px);
+        --glass-ribbon-control-height: var(--portal-form-tab-height, 36px);
+        --glass-divider-neutral: #6f809b;
+        --glass-form-divider: var(--glass-divider-neutral);
+        --glass-select-appearance: none;
+        --glass-select-arrow: none;
+        --chrome-header: 58px;
+        --chrome-row: 38px;
+        --chrome-page-title-size: 22px;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui {
+        --ink: var(--glass-ink); --muted: var(--glass-muted);
+        --chrome-ground: transparent; --chrome-paper: var(--glass-panel);
+        --chrome-card: #fcfdff; --chrome-card-inner: #f4f7ff;
+        background: var(--glass-app); color: var(--glass-ink);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page)::before { display: none; }
+    html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) > .shell { background: transparent; }
+    html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) main#main-content {
+        background: var(--glass-panel) !important;
+        box-shadow: var(--glass-inset); border-radius: 24px; color: var(--glass-ink);
+    }
+
+    html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) > .topbar {
+        margin-inline-start: 0; gap: var(--glass-action-gap); padding: 6px 14px; color: var(--glass-ink); background: transparent;
+        box-shadow: 0 3px 20px #243d831c;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) > .topbar::before {
+        background: var(--glass-frost); box-shadow: inset 0 -1px 0 #c4d2ec;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar :is(.account, .chrome-account-name) { color: var(--glass-ink); }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar :is(.avatar, .ux-menu-toggle, .account .icon-button, .chrome-search-toggle, .portal-glass-tool) {
+        color: var(--glass-ink); background: #ffffffa6; border-radius: var(--glass-action-radius); box-shadow: inset 0 1px 0 #fff;
+    }
+    html[data-portal-glass-menu=dropdown] .topbar .portal-glass-brand {
+        display: block; flex: none; box-sizing: border-box;
+        width: calc(var(--glass-action-size) + 2px); height: calc(var(--glass-action-size) + 2px);
+        object-fit: contain; padding: 3px; background: transparent; filter: brightness(.84) contrast(1.08);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar .account { gap: var(--glass-action-gap); }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar .account .icon-button {
+        padding: 4px 10px; min-height: var(--glass-action-size); line-height: 1.5;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar :is(.ux-menu-toggle, .account .icon-button, .chrome-search-toggle, .portal-glass-tool):hover { background: #dce8f9; }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar :is(.account-profile-link, button, .portal-glass-tool):focus-visible {
+        outline-color: var(--glass-focus);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar .portal-glass-tool {
+        position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+        gap: 6px; min-height: var(--glass-action-size); min-width: var(--glass-action-size); border: 0; padding: 6px 9px;
+        cursor: pointer; text-decoration: none; font: inherit; font-size: 12px;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar .portal-glass-tool svg { width: 18px; height: 18px; }
+    html[data-portal-appearance=glass] body.enterprise-ui .topbar .portal-glass-tool small {
+        position: absolute; inset-block-start: -4px; inset-inline-end: -4px;
+        min-width: 15px; padding-inline: 3px; border-radius: 12px; background: var(--glass-action);
+        color: #fff; font-size: 9px; text-align: center;
+    }
+    html[data-portal-appearance=glass] #chrome-search-form::before { background: #f7faff; border-color: var(--glass-line); }
+    html[data-portal-appearance=glass] #chrome-search-input { color: var(--glass-ink); }
+
+    html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) #ux-navigation {
+        background: var(--glass-frost); color: var(--glass-ink); scrollbar-color: #9cadca transparent;
+        box-shadow: -2px 0 16px #34477d20, inset -1px 0 0 var(--portal-glass-edge);
+    }
+    html[data-portal-appearance=glass] #ux-navigation .chrome-nav-brand { background: transparent; }
+    html[data-portal-appearance=glass] #ux-navigation .chrome-nav-heading { color: var(--glass-ink); }
+    html[data-portal-appearance=glass] #ux-navigation .nav-row:not([data-surface-view=false]) > a,
+    html[data-portal-appearance=glass] #ux-navigation .nav-row:not([data-surface-view=false]) > a :is(svg,i,small) { color: var(--glass-ink) !important; }
+    html[data-portal-appearance=glass] #ux-navigation .nav-row:not([data-surface-view=false]) > a:hover { background: #e9f1ff; }
+    html[data-portal-appearance=glass] #ux-navigation .nav-row:not([data-surface-view=false]) > a[aria-current=page] {
+        background: #edf2ff !important; color: #23469d !important; box-shadow: inset 0 1px 0 #fff, 0 3px 10px #243d8312;
+    }
+    html[data-portal-appearance=glass] #ux-navigation :is(.nav-disclosure,.chrome-nav-controls > button) { color: var(--glass-ink) !important; }
+    html[data-portal-appearance=glass] #ux-navigation .nav-row[data-surface-view=false] .nav-disclosure { color: #fff !important; }
+    @media (min-width: 701px) {
+        html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) #ux-navigation {
+            top: var(--chrome-header); height: calc(100dvh - var(--chrome-header)); max-height: calc(100dvh - var(--chrome-header));
+        }
+    }
+    html[data-portal-glass-menu=dropdown] { --nav-width: 0px; }
+    html[data-portal-glass-menu=dropdown] body.enterprise-ui:not(.core-login-page) > .topbar { z-index: 64; }
+    html[data-portal-glass-menu=dropdown] body.enterprise-ui .topbar .ux-menu-toggle {
+        display: inline-flex !important; align-items: center; justify-content: center;
+        width: var(--glass-action-size); min-width: var(--glass-action-size); min-height: var(--glass-action-size); padding: 6px;
+    }
+    html[data-portal-glass-menu=dropdown] body.enterprise-ui:not(.core-login-page) #ux-navigation {
+        position: fixed; top: calc(var(--chrome-header) + 6px); bottom: auto; right: auto; left: auto;
+        inset-inline-start: 10px; width: max-content; max-width: calc(100vw - 20px); height: auto;
+        max-height: calc(100vh - var(--chrome-header) - 16px); max-height: calc(100dvh - var(--chrome-header) - 16px);
+        padding: 8px; border: 1px solid var(--portal-glass-edge); border-radius: 20px;
+        visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(-4px); z-index: 63;
+    }
+    html[data-portal-glass-menu=dropdown] body.enterprise-ui:not(.core-login-page) #ux-navigation.ux-open {
+        visibility: visible; opacity: 1; pointer-events: auto; transform: none;
+    }
+    html[data-portal-glass-menu=dropdown] .nav-backdrop:not([hidden]) {
+        inset-block-start: var(--chrome-header); background: #17264617; z-index: 62;
+    }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .chrome-nav-brand[hidden] { display: none; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .chrome-nav-heading {
+        min-height: 0; padding-block: 4px 24px; gap: 0; font-size: 12px; line-height: 20px;
+        white-space: normal; text-align: center;
+    }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .chrome-nav-environment { font-size: 10px; line-height: 15px; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .chrome-nav-controls { display: none; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .portal-glass-submenu:not([popover]) { contain: inline-size; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .nav-row { min-width: 0; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .nav-row > a { padding-block: 6px; font-size: 12px; gap: 8px; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .nav-row > a :is(svg,i) { width: 16px; height: 16px; flex-basis: 16px; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .nav-row .chrome-nav-label {
+        flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere;
+    }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .portal-glass-branch {
+        display: flex; flex: 1 1 auto; align-items: center; gap: 8px; min-width: 0;
+        min-height: var(--chrome-row); padding: 6px 12px; border: 0; border-radius: 12px;
+        background: transparent; color: var(--glass-ink); box-shadow: none;
+        font: inherit; font-size: 12px; line-height: 1.8; text-align: start; cursor: pointer;
+    }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .portal-glass-branch :is(svg,i) { width: 16px; height: 16px; flex: 0 0 16px; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .portal-glass-branch-arrow {
+        flex: 0 0 12px; text-align: center; font-size: 20px; direction: ltr; unicode-bidi: isolate; line-height: 1;
+    }
+    html[data-portal-glass-menu=dropdown] #ux-navigation :is(.portal-glass-branch:hover,.portal-glass-branch[aria-expanded=true]),
+    html[data-portal-glass-menu=dropdown] #ux-navigation [data-portal-glass-current=true] > .portal-glass-branch { background: #e9f1ff; color: #23469d; }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .nav-row[data-surface-view=false] > .portal-glass-branch {
+        background: #4b5563; color: #fff;
+    }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .portal-glass-submenu[popover] {
+        position: fixed; inset: auto; margin: 0; width: min(320px, calc(100vw - 16px));
+        max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px);
+        padding: 8px; overflow: auto; border: 1px solid var(--portal-glass-edge); border-radius: 18px;
+        background: var(--glass-frost); color: var(--glass-ink); box-shadow: var(--glass-inset);
+    }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .portal-glass-submenu[popover] > .architecture-tree {
+        margin: 0; padding: 0; border: 0;
+    }
+    html[data-portal-glass-menu=dropdown] #ux-navigation .portal-glass-submenu[popover] :is(.nav-row,.chrome-nav-label) {
+        min-width: 0; white-space: normal; overflow-wrap: anywhere;
+    }
+
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page {
+        --ws-blue: var(--glass-action); --ws-line: #dfe7f7; --chrome-card: var(--glass-panel);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page main#main-content:has(.ws-welcome) {
+        background: transparent !important; box-shadow: none;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page main#main-content .ws-welcome {
+        position: relative; isolation: isolate; overflow: hidden;
+        background: var(--portal-glass-welcome); border: 1px solid var(--portal-glass-edge);
+        border-radius: 30px; box-shadow: var(--glass-inset);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome::before,
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome::after {
+        content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
+        inset-inline-end: -14%; inline-size: clamp(290px, 42vw, 690px); aspect-ratio: 1;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome::before {
+        inset-block-start: -100%; background: var(--portal-glass-orb-upper);
+        border: 1px solid #eef7ff; box-shadow: var(--portal-glass-orb-shadow-upper);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome::after {
+        inset-inline-end: -23%; inset-block-start: 41%; opacity: .76;
+        background: var(--portal-glass-orb-lower); box-shadow: var(--portal-glass-orb-shadow-lower);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome-copy h2 { color: #17284d; }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome-copy > a[href="/desk/"] {
+        display: inline-flex; align-items: center; min-height: var(--glass-action-size); padding: 5px 13px;
+        border-radius: var(--glass-action-radius); color: #fff; text-decoration: none; font-weight: 700;
+        background: var(--portal-glass-primary); box-shadow: var(--portal-glass-primary-shadow);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome-copy > a[href="/desk/"]:hover { background: var(--glass-action-hover); }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome :is(.ws-clock,.ws-calendar) {
+        background: var(--glass-frost); border-color: var(--portal-glass-edge);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page main#main-content .ws-stats > a {
+        background: var(--glass-panel); border-color: var(--portal-glass-edge); border-radius: 21px; box-shadow: var(--glass-inset);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-stats > a > b { color: #1d396f; }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-stats > a:nth-child(1) > svg {
+        background: var(--portal-glass-stat-1-bg); color: var(--portal-glass-stat-1-ink);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-stats > a:nth-child(2) > svg {
+        background: var(--portal-glass-stat-2-bg); color: var(--portal-glass-stat-2-ink);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-stats > a:nth-child(3) > svg {
+        background: var(--portal-glass-stat-3-bg); color: var(--portal-glass-stat-3-ink);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-stats > a:nth-child(4) > svg {
+        background: var(--portal-glass-stat-4-bg); color: var(--portal-glass-stat-4-ink);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(.request-fields,.incoming-fields,.record-card,.ws-card,.card) {
+        border-color: var(--portal-glass-edge); box-shadow: var(--glass-inset);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(
+        .portal-entry-form,.portal-form-surface,.request-fields,.incoming-fields,.advert-fields
+    ) { border-color: transparent !important; box-shadow: none !important; }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .portal-form-surface[data-company-theme=AS] {
+        --portal-form-background: linear-gradient(150deg, #c8d4ef, #e4ebfa 82%);
+        --portal-submit-background: #191970;
+        --portal-submit-hover: #232382;
+        --glass-company-focus: #32328c;
+        --glass-form-divider: #556c9a;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .portal-form-surface[data-company-theme=MN] {
+        --portal-form-background: linear-gradient(150deg, #ffd1b0, #ffe8d9 82%);
+        --portal-submit-background: #fb5607;
+        --portal-submit-hover: #ec4f06;
+        --glass-company-focus: #a63b12;
+        --glass-form-divider: #996041;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(
+        :is(form,.portal-form-surface,.dispatch-report) hr,.request-section-divider,.incoming-attachment-divider,
+        .incoming-related-section,.incoming-footer,.lead-attachments,.lead-referral,.advert-footer,
+        .letter-dispatch-history,.profile-units-block,.profile-page-actions,.profile-handwriting,
+        .qw-source-section + .qw-source-section
+    ) { border-block-start: 2px solid var(--glass-form-divider); }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(
+        .letter-ceo-controls,.profile-units-block,.profile-signature-row,.profile-company-seal-row
+    ) { border-block-end: 2px solid var(--glass-form-divider); }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .ws-card.ws-panel-stats { box-shadow: none; }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(.tablewrap,.ws-tablewrap,.personal-inbox-table) th {
+        background-color: #eaf1ff; color: var(--glass-ink);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(
+        a.button, button.button, button[type=submit], button.secondary:not([aria-label]), .ws-icon,
+        .request-actions button, .intake-entry-actions button, .lead-submit-actions button
+    ):not(.portal-attachment-add) {
+        border-radius: var(--glass-action-radius); min-height: var(--glass-action-size);
+        padding: 5px 13px; font-size: 12px; line-height: 1.55;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .ws-root .ws-icon {
+        min-width: var(--glass-action-size); padding: 5px;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content a.portal-back {
+        border-radius: var(--glass-action-radius) !important;
+        background: #eef4ff !important; color: #294779 !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(
+        .letter-request .request-fields .request-actions, .request-submit-actions,
+        .intake-entry-actions, .lead-submit-actions, .ws-toolbar > .ws-actions
+    ) { align-items: center; gap: var(--glass-action-gap); }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(a.button,button).secondary,
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content a.portal-back {
+        background-color: #eef4ff; color: #294779; border-color: #d5e0f5; box-shadow: inset 0 1px 0 #fff;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(.request-submit-actions,.intake-entry-actions) button[type=submit][value=submit]:not(.secondary, :disabled) {
+        background: var(--portal-glass-primary); color: #fff; box-shadow: var(--portal-glass-primary-shadow);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(.ws-root,.portal-entry-form) :is(input:not([type]),input[type=text],input[type=email],input[type=tel],input[type=url],input[type=search],input[type=password],input[type=number],select,textarea) {
+        background-color: #fbfcff; color: var(--glass-ink); border-color: var(--glass-line); border-radius: 10px;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .portal-entry-form :is(input,textarea,select):focus-visible {
+        outline: 2px solid var(--glass-company-focus, #7996df); outline-offset: 1px;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(form,.portal-entry-form,.portal-form-surface) :is(
+        input:not([type]),input[type=text],input[type=search],input[type=email],input[type=tel],input[type=url],
+        input[type=number],input[type=password],input[type=date],input[type=time],input[type=datetime-local],
+        input[type=month],input[type=week]
+    ) { border-radius: var(--glass-action-radius) !important; }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .incoming-entry-page .incoming-attachment-description {
+        border-radius: var(--glass-action-radius);
+        background: #fbfcff;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .incoming-readonly .incoming-attachment-description {
+        background: #e9edf2;
+        border-color: #d3d9e2;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .incoming-entry-page .incoming-attachment-description > input {
+        background: transparent !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui :is(main#main-content,dialog:not([data-access-surface-ui])) select:not([multiple]):is(:not([size]),[size="1"]) {
+        -webkit-appearance: var(--glass-select-appearance); appearance: var(--glass-select-appearance);
+        border-radius: var(--glass-action-radius) !important; padding-inline-end: 30px;
+        background-image: var(--glass-select-arrow) !important;
+        background-repeat: no-repeat !important; background-size: 16px 16px !important; background-position: left 10px center !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui :is(main#main-content,dialog:not([data-access-surface-ui])) select:not([multiple]):is(:not([size]),[size="1"]):dir(ltr) {
+        background-position: right 10px center !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(form,.portal-entry-form,.portal-form-surface) :is(textarea,select[multiple]) {
+        border-radius: 18px !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .secretariat-entry-actions > a.letter-action-incoming,
+    html[data-portal-appearance=glass] body.enterprise-ui .secretariat-page #letter-search .search-row > button[type=submit] {
+        border-radius: var(--glass-action-radius) !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .secretariat-page #letter-search :is(.date-filter,.search-row) :is(input,select) {
+        border-radius: var(--glass-action-radius) !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(
+        .secretariat-result-tabs,.personal-inbox-tabs,.customer-tabs,.ws-tabs,.record-tabs,.portal-form-tabs
+    ) > :is(a,button,label) { border-radius: var(--glass-action-radius) !important; }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(
+        .personal-inbox-categories > a,.letter-filters .filter-face,.incoming-upload,.incoming-file-button,
+        .advert-toolbar :is(.advert-control,.advert-upload,.advert-upload-plus,.advert-switch),
+        .advert-row-header :is(.advert-nav,.advert-row-control),.advert-page .advert-primary,
+        .lead-file-button,.lead-item-documents,.lead-items-add > button,.portal-attachment-add,.request-attachment-upload,
+        .document-toolbar :is(button,.document-download,.document-zoom-tools)
+    ) { border-radius: var(--glass-action-radius) !important; }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .advert-upload-panel > :is(
+        .advert-upload-note,.advert-upload-feedback
+    ) {
+        display: block; box-sizing: border-box;
+        height: 28px; overflow-y: auto; margin: 0; padding: 0 0 4px; direction: rtl;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .advert-upload-feedback .file-preview-status {
+        gap: 5px; padding: 0; line-height: 1.6;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .advert-upload-feedback .advert-upload-note { margin: 0; }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .record-history .form-history-tabs {
+        background: transparent !important; border: 0 !important; box-shadow: none !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .incoming-entry-page .incoming-layout > .incoming-fields {
+        align-self: start; min-height: 0;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .incoming-entry-page :is(.request-related,.incoming-repeater) > legend {
+        display: grid; grid-template-columns: 4.5em 28px; align-items: center; gap: 8px; margin-block-end: 4px;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .incoming-entry-page .incoming-repeater {
+        margin-block-end: 0;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui :is(main#main-content,dialog) input[type=file]::file-selector-button {
+        border-radius: var(--glass-action-radius);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .incoming-entry-page .incoming-upload-control {
+        display: grid; align-items: center; justify-items: start; gap: 5px 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .incoming-entry-page .incoming-upload-control > .incoming-upload {
+        grid-area: 1 / 1 / 2 / -1; min-width: 0;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .incoming-entry-page .incoming-upload-control:has(> .incoming-upload-note:not(:empty)) > .incoming-upload {
+        grid-column-end: 2;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .incoming-entry-page .incoming-upload-control > .incoming-upload-note {
+        grid-area: 1 / 2 / 2 / 3; min-width: 0; margin: 0;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .request-related .request-add-row svg { width: 18px; height: 18px; }
+    html[data-portal-appearance=glass] body.enterprise-ui :is(
+        dialog:not([data-access-surface-ui]),.portal-combo-list,.incoming-combo-list,.portal-date-options,.portal-calendar-popup
+    ) {
+        border-color: #cad7ec; border-radius: 26px; background: var(--glass-window-background);
+        -webkit-backdrop-filter: var(--glass-window-filter); backdrop-filter: var(--glass-window-filter);
+        color: var(--glass-ink); box-shadow: 0 18px 54px #23355a33;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui dialog:not([data-access-surface-ui])::backdrop {
+        background: #192b4d40;
+        -webkit-backdrop-filter: var(--glass-backdrop-filter); backdrop-filter: var(--glass-backdrop-filter);
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui dialog:not([data-access-surface-ui]) :is(
+        button,a.button,.incoming-choice-tile,input:not([type]),input[type=text],input[type=search],input[type=email],
+        input[type=tel],input[type=number],input[type=password]
+    ) { border-radius: var(--glass-action-radius) !important; }
+    html[data-portal-appearance=glass] body.enterprise-ui :is(
+        .portal-combo-list,.incoming-combo-list,.portal-date-options,.portal-calendar-popup
+    ) :is(button,[role=option]) { border-radius: var(--glass-action-radius); }
+    html[data-portal-appearance=glass] body.enterprise-ui .letter-related-dialog .related-picker-result {
+        border-radius: 22px !important; background: #ffffffc9;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .letter-related-dialog .related-picker-result[aria-pressed=true] {
+        background: #dceee3;
+    }
+    html[data-portal-appearance=glass] :is(
+        main#main-content .portal-form-tabs:not(.form-history-tabs),
+        .document-toolbar,.lead-preview-heading,.request-preview-tools,.qw-viewer-toolbar,.ux-doc-toolbar
+    ) {
+        box-sizing: border-box;
+        height: var(--glass-ribbon-height) !important;
+        min-height: var(--glass-ribbon-height) !important;
+        padding: 6px !important; gap: 4px !important;
+        align-items: center !important; flex-wrap: nowrap;
+        background: var(--glass-ribbon-surface) !important; color: var(--glass-ink);
+        border: 0 !important; border-block-end: 2px solid var(--glass-divider-neutral) !important;
+        border-radius: 12px 12px 0 0 !important; box-shadow: none !important;
+        overflow: auto hidden !important; scrollbar-width: none;
+    }
+    html[data-portal-appearance=glass] :is(
+        main#main-content .portal-form-tabs:not(.form-history-tabs),
+        .document-toolbar,.lead-preview-heading,.request-preview-tools,.qw-viewer-toolbar,.ux-doc-toolbar
+    )::-webkit-scrollbar { display: none; }
+    html[data-portal-appearance=glass] :is(.lead-preview-heading,.qw-viewer-toolbar) > .document-toolbar {
+        height: auto !important; min-height: 0 !important; padding: 0 !important;
+        background: transparent !important; border: 0 !important; border-radius: 0 !important;
+        overflow: visible !important;
+    }
+    html[data-portal-appearance=glass] :is(body.enterprise-ui,body.document-viewer-page) :is(
+        .document-toolbar,.lead-preview-heading,.request-preview-tools,.qw-viewer-toolbar,.ux-doc-toolbar
+    ) :is(button,.document-download,.document-choice) {
+        box-sizing: border-box;
+        height: var(--glass-ribbon-control-height) !important;
+        min-height: var(--glass-ribbon-control-height) !important;
+        border: 1px solid #dbe2ef !important; border-radius: var(--glass-action-radius) !important;
+        background-color: #fff !important; color: var(--glass-ink);
+    }
+    html[data-portal-appearance=glass] :is(body.enterprise-ui,body.document-viewer-page) :is(
+        .document-toolbar,.lead-preview-heading,.request-preview-tools,.qw-viewer-toolbar,.ux-doc-toolbar
+    ) :is(button,.document-download):hover:not(:disabled,[aria-disabled=true]) {
+        background-color: #e4ecfc !important;
+    }
+    html[data-portal-appearance=glass] .qw-viewer-toolbar > strong {
+        min-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    html[data-portal-appearance=glass] .qw-viewer-toolbar > .qw-actions { flex: none; flex-wrap: nowrap; gap: 4px; }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .portal-form-tabs:not(.form-history-tabs) {
+        grid-auto-columns: var(--glass-form-tab-width, max-content) !important;
+        justify-content: start !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .portal-form-tabs:not(.form-history-tabs) > :is(a,button,label) {
+        min-height: var(--glass-ribbon-control-height) !important; height: var(--glass-ribbon-control-height) !important;
+        min-width: max-content !important; white-space: nowrap !important; flex-wrap: nowrap !important;
+        padding-inline: 12px !important;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content .person-profile :is(
+        .profile-page-actions > button,.profile-phone-contact,.profile-contact-plus
+    ) { border-radius: var(--glass-action-radius) !important; }
+    html[data-portal-appearance=glass] body.enterprise-ui .secretariat-page .secretariat-result-tabs {
+        gap: 6px !important; padding: 5px !important; background: transparent; border-bottom: 0;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui .secretariat-page .secretariat-result-tabs > a {
+        border: 1px solid #d5e4dc; box-shadow: none;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(.ws-root,.portal-entry-form) :is(input,textarea)[readonly],
+    html[data-portal-appearance=glass] body.enterprise-ui main#main-content :is(.ws-root,.portal-entry-form) :is(input:not([type=hidden]),textarea,select):disabled {
+        background-color: #edf0f7; color: #34425e;
+    }
+    html[data-portal-appearance=glass] body.enterprise-ui :is(input,select,textarea,button,a):focus-visible { outline-color: var(--glass-focus); }
+    html[data-portal-appearance=glass] body.enterprise-ui .portal-glass-home { margin-inline-end: 2px; }
+    html[data-portal-appearance=glass] body.enterprise-ui [data-open=ws-notifications][hidden] { display: none !important; }
+
+    html[data-portal-appearance=glass] body.document-viewer-page { background: #e7effd; color: var(--glass-ink); }
+    html[data-portal-appearance=glass] body.core-login-page { background: var(--glass-app); }
+    html[data-portal-appearance=glass] body.core-login-page .core-login-background { opacity: .21; }
+    html[data-portal-appearance=glass] body.core-login-page .core-login-screen {
+        border-radius: 23px; background: var(--glass-frost) !important; box-shadow: var(--glass-inset);
+    }
+    html[data-portal-appearance=glass] body.core-login-page :is(input[type=text],input[type=password],button[type=submit]) { border-radius: 13px; }
+    html[data-portal-appearance=glass] body.core-login-page .core-login-screen button[type=submit] {
+        background: var(--glass-action) !important; color: #fff; border-radius: var(--glass-action-radius);
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+        html[data-portal-appearance=glass] {
+            --glass-panel: rgba(248, 251, 255, .81);
+            --glass-window-background: rgba(245, 249, 255, .72);
+            --glass-window-filter: blur(22px) saturate(130%);
+        }
+        html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) > .topbar::before {
+            background: var(--portal-glass-translucent); -webkit-backdrop-filter: blur(24px) saturate(155%); backdrop-filter: blur(24px) saturate(155%);
+        }
+        html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) #ux-navigation {
+            background: var(--portal-glass-translucent); -webkit-backdrop-filter: blur(24px) saturate(155%); backdrop-filter: blur(24px) saturate(155%);
+        }
+    }
+    @media (max-width: 700px) {
+        html[data-portal-appearance=glass] { --glass-action-size: 40px; }
+        html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) > .topbar { gap: 6px; }
+        html[data-portal-appearance=glass] body.enterprise-ui .topbar .account { gap: 4px; }
+        html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome::before { inset-inline-end: -67%; inset-block-start: -52%; }
+        html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome::after { inset-inline-end: -65%; inset-block-start: 54%; }
+        html[data-portal-appearance=glass] body.enterprise-ui :is(.portal-glass-home,.portal-glass-inbox) span,
+        html[data-portal-appearance=glass] body.enterprise-ui .topbar .chrome-account-name { display: none; }
+    }
+    @media (max-width: 460px) {
+        html[data-portal-appearance=glass] body.enterprise-ui .topbar .account .icon-button span { display: none; }
+    }
+    @media (max-width: 650px) {
+        html[data-portal-appearance=glass] body.enterprise-ui main#main-content .advert-upload-panel > :is(
+            .advert-upload-note,.advert-upload-feedback
+        ) { height: 44px; }
+        html[data-portal-appearance=glass] body.enterprise-ui .incoming-entry-page .incoming-upload-control:has(> .incoming-upload-note:not(:empty)) > .incoming-upload {
+            grid-column-end: -1;
+        }
+        html[data-portal-appearance=glass] body.enterprise-ui .incoming-entry-page .incoming-upload-control > .incoming-upload-note {
+            grid-area: 2 / 1 / 3 / -1;
+        }
+    }
+    @media (max-width: 430px) {
+        html[data-portal-glass-menu=dropdown] body.enterprise-ui:not(.core-login-page) > .topbar {
+            --glass-action-size: clamp(29px, 8.4vw, 36px);
+            padding-inline: 8px; gap: 4px;
+        }
+        html[data-portal-glass-menu=dropdown] .topbar :is(.avatar, .chrome-search-toggle, .account .icon-button) {
+            width: var(--glass-action-size); height: var(--glass-action-size); min-height: var(--glass-action-size);
+        }
+        html[data-portal-glass-menu=dropdown] body.enterprise-ui .topbar :is(.portal-glass-tool, .chrome-search-toggle, .account .icon-button) {
+            padding-inline: 5px; justify-content: center;
+        }
+        html[data-portal-glass-menu=dropdown] body.enterprise-ui .topbar .chrome-search-toggle { flex-basis: var(--glass-action-size); }
+        html[data-portal-glass-menu=dropdown] .topbar :is(.chrome-search, #chrome-search-form) { min-width: var(--glass-action-size); }
+        html[data-portal-glass-menu=dropdown] body.enterprise-ui .topbar .search-enhanced:not(.is-open) #chrome-search-input { padding-inline: 0; }
+    }
+    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) > .topbar::before,
+        html[data-portal-appearance=glass] body.enterprise-ui:not(.core-login-page) #ux-navigation {
+            background: #f3f7ff; -webkit-backdrop-filter: none; backdrop-filter: none;
+        }
+        html[data-portal-appearance=glass] {
+            --glass-panel: #fafcff; --glass-frost: #f4f8ff;
+            --glass-window-background: #f3f7ff; --glass-window-filter: none; --glass-backdrop-filter: none;
+        }
+        html[data-portal-appearance=glass] body.enterprise-ui.workspace-page main#main-content .ws-welcome { background: #f0f4ff; }
+        html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome::before,
+        html[data-portal-appearance=glass] body.enterprise-ui.workspace-page .ws-welcome::after { display: none; }
+    }
+    @media (forced-colors: active) {
+        html[data-portal-appearance=glass] { --glass-select-appearance: auto; --glass-select-arrow: none; }
+    }
+}
+
+
+/*
+Selected styles adapted from Bootstrap 6.0.0-alpha.2
+The MIT License (MIT)
+Copyright (c) 2011-2026 The Bootstrap Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+html[data-fd-lab] body.enterprise-ui {
+  --lab-glass:color-mix(in srgb,var(--fd-tint,#f7faff) calc(100% - var(--fd-glass,26%)),transparent);
+  --lab-edge:rgba(255,255,255,.82);
+  --lab-shadow:inset 0 1px 0 #fff9,0 10px 28px #203c7517;
+  --lab-accent:var(--fd-accent,#284eb0); --lab-ink:#152b4c;
+  --bs-border-color:#cdd9ed; --bs-border-width:1px; --bs-bg-body:var(--lab-glass);
+  --bs-btn-input-gap:6px; --bs-btn-input-bg:rgba(255,255,255,.84);
+  --bs-radius-5:var(--fd-fieldRadius,28px); --bs-radius-7:var(--fd-boxRadius,26px);
+  --bs-box-shadow-inset:inset 0 1px 2px #172f5109;
+  --portal-style-control-radius:var(--bs-radius-5); --portal-style-text-radius:min(18px,var(--bs-radius-5));
+  --portal-style-control-line:var(--bs-border-color); --portal-style-section-line:#c5d0e2;
+  --portal-style-locked-paper:#edf1f6; --portal-style-locked-ink:#42536a;
+  --portal-style-panel-gap:var(--fd-panelGap,22px);
+  --glass-action-radius:var(--fd-buttonRadius,36px); --glass-ribbon-surface:rgba(241,246,255,.58);
+  --glass-window-background:var(--lab-glass); --glass-inset:var(--lab-shadow);
+  background:var(--portal-glass-wallpaper,linear-gradient(135deg,#d2ccff,#bfdeff 55%,#c9efef))!important;
+}
+/* Components */
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.request-fields,.incoming-fields,.advert-fields,.record-card,.ws-card,.card,.qw-panel,.portal-form-surface) {
+  --bs-card-bg:var(--bs-bg-body);
+  --bs-card-border-width:var(--bs-border-width);
+  --bs-card-border-color:var(--bs-border-color);
+  --bs-card-border-radius:var(--bs-radius-7);
+  background-color:var(--bs-card-bg)!important;
+  border:var(--bs-card-border-width) solid var(--bs-theme-bg,var(--bs-card-border-color))!important;
+  border-radius:var(--bs-card-border-radius)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(form,[data-portal-form-style],.portal-form-surface,.letter-record-data) :is(input:not([type]),input[type=text],input[type=search],input[type=tel],input[type=email],input[type=number],input[type=url],input[type=date],input[type=time],input[type=password],textarea,select):not(:is(.lead-attachment-description,.incoming-attachment-description,.request-attachment-description)>input):not([aria-invalid=true],.is-invalid,[data-design-protected] *) {
+  --bs-control-bg:var(--bs-btn-input-bg);
+  --bs-control-border-width:var(--bs-border-width);
+  --bs-control-border-color:var(--bs-border-color);
+  --bs-control-border-radius:var(--bs-radius-5);
+  --bs-control-box-shadow:var(--bs-box-shadow-inset);
+  background-color:var(--bs-control-bg)!important;
+  border:var(--bs-control-border-width) solid var(--bs-control-border-color)!important;
+  border-radius:var(--bs-control-border-radius)!important;
+  box-shadow:var(--bs-control-box-shadow)!important;
+  background-clip:padding-box!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.portal-save-control,.portal-submit-control,.request-actions button,.form-actions button,.page-actions button,.btn) {
+  --bs-btn-gap:var(--bs-btn-input-gap);
+  --bs-btn-border-radius:var(--bs-radius-5);
+  gap:var(--bs-btn-gap)!important;
+  border-radius:var(--bs-btn-border-radius)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.portal-form-tabs,.personal-inbox-tabs,.record-tabs,.customer-tabs,.ws-tabs,.secretariat-result-tabs,[role=tablist]) {
+  --bs-nav-tabs-border-width:var(--bs-border-width);
+  --bs-nav-tabs-border-color:var(--bs-border-color);
+  --bs-nav-tabs-border-radius:var(--bs-radius-5);
+  box-shadow:inset 0 calc(-1 * var(--bs-nav-tabs-border-width)) 0 var(--bs-nav-tabs-border-color)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.portal-form-tabs,.personal-inbox-tabs,.record-tabs,.customer-tabs,.ws-tabs,.secretariat-result-tabs,[role=tablist]) > :is(a,button,label,[role=tab]) {
+  border:var(--bs-nav-tabs-border-width) solid transparent!important;
+  border-radius:var(--bs-nav-tabs-border-radius)!important;
+  border-end-end-radius:0!important;
+  border-end-start-radius:0!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content table:not([data-design-protected] *,[data-letter-documents] *,[role=presentation]) {
+  --bs-table-border-width:var(--bs-border-width);
+  --bs-table-border-color:var(--bs-border-color);
+  border-color:var(--bs-theme-border,var(--bs-table-border-color))!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content table:not([data-design-protected] *,[data-letter-documents] *,[role=presentation]) > :is(thead,tbody,tfoot) > tr > :is(th,td) {
+  border-block-end-width:var(--bs-table-border-width)!important;
+}
+/* Portal overrides */
+html[data-fd-lab] body.wc-body [data-wc-preview] {
+  background:var(--portal-glass-wallpaper,#edf2f8)!important;
+}
+html[data-fd-lab] body.wc-body .wc-toolbar,
+html[data-fd-lab] body.enterprise-ui .topbar {
+  background:rgba(255,255,255,.60)!important;
+  box-shadow:inset 0 -1px 0 #ffffff9e,0 3px 20px #152b4c0c!important;
+}
+html[data-fd-lab] body.enterprise-ui > .shell {
+  background:transparent!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content {
+  background:var(--lab-glass)!important; border:1px solid var(--lab-edge)!important;
+  box-shadow:var(--lab-shadow)!important; border-radius:var(--bs-radius-7)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content:has([data-portal-form-layout]) {
+  background:rgba(250,252,255,.39)!important;
+}
+html[data-fd-lab] body.enterprise-ui #ux-navigation#ux-navigation :is(.nav-row,.nav-row>a,.portal-glass-branch,.nav-disclosure,[data-menu-items]) {
+  border-radius:var(--fd-menuRadius,36px)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.record-card,.ws-card,.request-fields,.incoming-fields,.advert-fields,.qw-panel,.portal-form-surface,.ux-compose-preview,.incoming-preview,.opportunity-native-viewer,.qw-viewer,.advert-preview,.letter-record-fields,.letter-record-preview,.ux-doc-main,.ux-doc-actions) {
+  background:var(--lab-glass)!important;
+  border-color:var(--lab-edge)!important; border-radius:var(--bs-radius-7)!important;
+  box-shadow:var(--lab-shadow)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content .portal-form-surface .portal-form-surface {
+  background:transparent!important; box-shadow:none!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(button,.button,.btn,input[type=submit],input[type=button]):not([data-design-protected] *,[data-letter-documents] *,[role=tab],.portal-combo-trigger,.opportunity-select-trigger) {
+  border-radius:var(--fd-buttonRadius,36px)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.opportunity-amount,.request-choice-control,.request-number-entry,.portal-combo-trigger,.opportunity-select-trigger,.letter-record-data dd) {
+  border-radius:var(--fd-fieldRadius,28px)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.portal-form-surface,[data-portal-form-style],form,.letter-record-data) :is(input,textarea,select):is(:disabled,[readonly],[aria-disabled=true]) {
+  --bs-control-bg:var(--portal-style-locked-paper)!important;
+  --bs-control-border-color:#d9e1eb!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(input,textarea,select):focus-visible {
+  outline:3px solid #375df53d!important; outline-offset:1px;
+  --bs-control-border-color:#5279f0!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.portal-form-tabs,.personal-inbox-tabs,.record-tabs,.customer-tabs,.ws-tabs,.secretariat-result-tabs,[role=tablist]) {
+  background:rgba(232,240,255,.58)!important;
+  border-radius:var(--fd-menuRadius,36px)!important;
+  box-shadow:inset 0 0 0 1px #ffffff91!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.portal-form-tabs,.personal-inbox-tabs,.record-tabs,.customer-tabs,.ws-tabs,.secretariat-result-tabs,[role=tablist]) > :is(a,button,label,[role=tab]) {
+  border-radius:var(--fd-menuRadius,36px)!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.portal-form-tabs,.personal-inbox-tabs,.record-tabs,.customer-tabs,.ws-tabs,.secretariat-result-tabs,[role=tablist]) > :is(a,button,label,[role=tab]):is(.active,.is-active,[aria-selected=true],[aria-current=page]) {
+  color:var(--lab-accent)!important; background:white!important;
+  border-color:#fff!important; box-shadow:0 2px 8px #26497a18!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.request-preview-tools,.lead-preview-heading,.qw-viewer-toolbar,.document-toolbar,.ux-doc-toolbar) {
+  background:rgba(240,246,255,.62)!important;
+  border-radius:var(--fd-menuRadius,36px)!important;
+  border-bottom:1px solid #fff9!important;
+}
+html[data-fd-lab] body.enterprise-ui main#main-content#main-content :is(.result-table,.results-table,.table,.data-table,.table-wrap table) thead th {
+  background:#e2ebfb!important; color:var(--lab-ink)!important;
+}
+/* Change only the existing desktop tracks. Keep each module's responsive and focus rules. */
+@media (min-width:1101px) {
+  html[data-fd-lab][data-fd-split="50"] { --lab-tracks:minmax(0,50fr) minmax(0,50fr); }
+  html[data-fd-lab][data-fd-split="55"] { --lab-tracks:minmax(0,55fr) minmax(0,45fr); }
+  html[data-fd-lab][data-fd-split="60"] { --lab-tracks:minmax(0,60fr) minmax(0,40fr); }
+  html[data-fd-lab][data-fd-split="65"] { --lab-tracks:minmax(0,65fr) minmax(0,35fr); }
+  html[data-fd-lab][data-fd-split="70"] { --lab-tracks:minmax(0,70fr) minmax(0,30fr); }
+  html[data-fd-lab][data-fd-split] body.enterprise-ui:not(.ux-focus) main#main-content {
+    --portal-style-half-columns:var(--lab-tracks);
+    --portal-style-large-columns:var(--lab-tracks);
+  }
+}

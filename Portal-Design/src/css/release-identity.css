@@ -1,0 +1,8 @@
+/* Shared across the application, login card and standalone document viewer. */
+.portal-release-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex-shrink:0;text-align:center;width:100%;margin-top:28px;padding:16px 8px 6px;border-top:1px solid #ffffff80;color:#30394a;font-size:12px;line-height:1.8}
+.portal-release-footer small{display:block;font-size:11px;color:inherit;opacity:.85}
+.portal-release-footer bdi{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.portal-release-footer .portal-copyright{font-size:10px;letter-spacing:.01em;opacity:.7}
+.core-login-screen .portal-release-footer{margin-top:22px;padding-top:14px;border-top-color:#ffffff99;color:#202a3a;font-size:11px}
+[data-document-viewer]>.portal-release-footer{margin-top:0;padding:6px 8px;background:#f3f4f8;border-top-color:#dcdfe6;font-size:11px}
+@media print{.portal-release-footer{display:none}}

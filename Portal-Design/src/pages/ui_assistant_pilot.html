@@ -1,0 +1,69 @@
+
+<main id="main-content">
+<section class="assistant-pilot">
+  <header class="pilot-heading">
+    <h1 id="assistant-title">دستیار هوش مصنوعی</h1>
+    <button class="secondary" id="pilot-new" disabled="" type="button">گفت‌وگوی تازه</button>
+  </header>
+  <section class="card pilot-chat" aria-label="گفت‌وگو">
+    <div class="pilot-transcript" id="pilot-transcript" role="log" aria-label="پیام‌های گفت‌وگو">
+      <div id="pilot-empty" class="pilot-start">
+        <h2>چطور می‌تونم کمکت کنم؟</h2>
+        <p>پیامت رو بنویس یا برای همین گفت‌وگو فایل انتخاب کن.</p>
+      </div>
+    </div>
+    <div class="pilot-composer">
+      <ul class="pilot-files" id="pilot-files" aria-label="فایل‌های انتخاب‌شده" hidden=""></ul>
+      <label class="pilot-visually-hidden" for="pilot-prompt">پیام شما</label>
+      <textarea id="pilot-prompt" rows="3" dir="auto" placeholder="پیامت رو بنویس…" autocomplete="off"></textarea>
+      <div class="pilot-actions">
+        <input id="pilot-file-input" multiple="" hidden="" disabled="" type="file" autocomplete="off">
+        <button class="secondary" id="pilot-attach" disabled="" type="button"><i data-lucide="paperclip"></i> افزودن فایل</button>
+        <span id="pilot-estimate" class="pilot-estimate">برآورد متن: ۰ توکن</span>
+        <button id="pilot-send" disabled="" type="button">ارسال آزمایشی</button>
+      </div>
+    </div>
+    <p role="status" id="pilot-status" class="pilot-status"></p>
+    <p class="pilot-note">پیش‌نمایش · پیام و نام فایل در همین تب می‌ماند. پاسخ مدل و تحلیل فایل به اتصال سرویس نیاز دارد.</p>
+    
+  </section>
+  <div class="pilot-tools">
+    <details class="pilot-usage">
+      <summary>برآورد توکن و گزارش مصرف آزمایشی</summary>
+      <div class="pilot-usage-body">
+        <p>توکن تکه‌ای از متن است. برآورد این پیش‌نمایش تقریباً هر سه نویسه را یک توکن می‌گیرد و برای خروجی هر نوبت ۴۰۰ توکن فرض می‌کند. فایل‌ها در این برآورد نیامده‌اند.</p>
+        <div class="pilot-fields">
+          <label for="pilot-account">حساب نمونه
+            <select id="pilot-account" disabled="" autocomplete="off">
+              <option value="demo">نمونه</option>
+            </select>
+          </label>
+          <label for="pilot-limit">سقف توکن این حساب
+            <input id="pilot-limit" min="1" max="100000" step="1" value="12000" disabled="" type="number" autocomplete="off">
+          </label>
+        </div>
+        <dl class="pilot-totals">
+          <div><dt>توکن باقی‌ماندهٔ این حساب</dt><dd id="pilot-remaining">۱۲٬۰۰۰</dd></div>
+          <div><dt>جمع هزینهٔ فرضی حساب‌ها</dt><dd><bdi dir="ltr" id="pilot-total">$0.000000</bdi></dd></div>
+        </dl>
+        <div class="pilot-table" role="region" aria-label="ریز مصرف حساب‌های نمونه">
+          <table>
+            <thead><tr><th>حساب</th><th>پیام</th><th>توکن تخمینی</th><th>هزینهٔ فرضی</th></tr></thead>
+            <tbody>
+              
+              <tr>
+                <th>نمونه</th><td>۰</td><td>۰</td><td><bdi dir="ltr">$0.000000</bdi></td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <p>تعرفهٔ نمونه برای هر میلیون توکن، ۲ دلار ورودی و ۸ دلار خروجی است. برداشت واقعی صفر است.</p>
+      </div>
+    </details>
+    <a class="pilot-external" role="link" tabindex="0">باز کردن ChatGPT با حساب شخصی <span>↗</span></a>
+  </div>
+</section>
+
+
+</main>

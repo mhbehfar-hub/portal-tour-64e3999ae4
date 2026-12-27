@@ -1,0 +1,261 @@
+.lead-form{min-width:0;--lead-label-width:84px}
+.lead-body{padding:20px}
+.lead-form .lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px;align-items:start}
+body.enterprise-ui .lead-form label,.lead-form legend{font-size:13px;font-weight:600;color:#515e70;margin:0}
+.lead-form fieldset{border:0;padding:0;margin:0;min-width:0}
+.lead-form input:not([type=hidden]):not([type=radio]):not([type=file]),.lead-form select,.lead-form textarea{font:inherit;font-size:13px;line-height:1.6;width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--portal-control-border);border-radius:9px;padding:9px 11px;margin:0;background:#fff;height:var(--portal-control-height);min-height:var(--portal-control-height);color:#293449}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:2px solid #879bb7;outline-offset:1px}
+.lead-form textarea{height:auto;min-height:84px;resize:vertical;display:block}
+/* Scoped display overrides the portal's generic label display:block rule. */
+.lead-form .lead-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lead-form .lead-inline{display:grid;grid-template-columns:var(--lead-label-width) minmax(0,1fr);align-items:start;gap:10px;min-width:0}
+body.enterprise-ui .lead-form .lead-inline>label{display:flex;align-items:center;height:var(--portal-control-height);line-height:1.5;white-space:nowrap}
+.lead-form .lead-top{align-items:center}
+.lead-top select{max-width:230px}
+.lead-form .request-companies{display:flex;gap:16px;align-items:center;min-height:var(--portal-control-height)}
+.lead-form .request-company{position:relative;cursor:pointer;display:block}
+.lead-form .request-company input{position:absolute;opacity:0;width:1px;height:1px}
+.lead-form .request-company-art{width:72px;height:44px;object-fit:contain;filter:grayscale(1);opacity:.4;transition:opacity .15s,filter .15s}
+.lead-form .request-company input:checked+.request-company-art{filter:none;opacity:1}
+.lead-form .request-company input:focus-visible+.request-company-art{outline:2px solid #879bb7;outline-offset:4px;border-radius:5px}
+.lead-customer{margin-bottom:18px}.lead-customer-control{min-width:0}
+.lead-form .lead-dates{grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1fr));column-gap:clamp(18px,2vw,28px)}
+.lead-dates>.lead-field>label{min-height:24px;line-height:24px;white-space:nowrap}
+.lead-date-field{display:block;position:relative;min-width:0}
+.lead-date{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.15fr);gap:3px;max-width:190px}
+.lead-date-part{display:block;min-width:0}
+.lead-form .lead-date input{padding:9px 3px;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.lead-form .lead-date input[aria-expanded=true]{border-color:#879bb7;background:#f9fbff}
+.lead-form .lead-date input[aria-invalid=true]{border-color:#b8324a}
+.lead-date-message{display:block;font-size:10px;line-height:1.8;color:#a52d40;margin-top:5px}
+.lead-date-message:empty{display:none}
+body.enterprise-ui .advert-page[data-mode=lead] .advert-fields{overflow:visible}
+.portal-date-options{position:absolute;top:calc(var(--portal-control-height) + 6px);inset-inline-start:0;z-index:65;display:grid;gap:4px;width:252px;max-width:calc(100vw - 32px);max-height:264px;overflow:auto;padding:7px;border:1px solid #c8cdd7;border-radius:10px;background:#fff;box-shadow:0 6px 20px #19274220;grid-template-columns:repeat(7,minmax(0,1fr))}
+.portal-date-options[hidden]{display:none}
+.portal-date-options-1{grid-template-columns:repeat(3,minmax(0,1fr))}
+.portal-date-options-2{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.enterprise-ui .portal-date-options button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:36px;margin:0;padding:4px 2px;background:#fff;color:#293449;border:0;border-radius:6px;box-shadow:none;font:inherit;font-size:12px;line-height:1.5;white-space:normal;cursor:pointer}
+body.enterprise-ui .portal-date-options-1 button{min-height:44px;font-size:11px}
+body.enterprise-ui .portal-date-options button:hover,body.enterprise-ui .portal-date-options button[aria-selected=true]{background:#e8eef9;color:#211d75}
+.lead-attachments legend{margin-bottom:10px}
+.lead-attachment{margin-bottom:10px}
+.lead-attachment-line{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:8px;align-items:center}
+.lead-attachment-description{display:flex;align-items:center;gap:8px;min-width:0;height:var(--portal-control-height);border:1px solid var(--portal-control-border);border-radius:9px;background:#fff;padding-inline:0 10px}
+.lead-attachment-description:focus-within{outline:2px solid #879bb7;outline-offset:1px}
+body.enterprise-ui .lead-form .lead-attachment-description>input{flex:1 1 50%;width:0;min-width:0;height:calc(var(--portal-control-height) - 2px);min-height:0;border:0;background:transparent;outline:0;box-shadow:none}
+.lead-attachment-name{display:inline-flex;align-items:center;justify-content:flex-start;flex:0 1 45%;min-width:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:left;font-size:11px;font-weight:400;color:#626b78;line-height:1.5}
+.lead-attachment-name[hidden]{display:none}.lead-attachment-name>[data-attachment-base]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.lead-attachment-name>[data-attachment-extension]{flex-shrink:0;white-space:nowrap}
+body.enterprise-ui .lead-form .lead-file-button{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:var(--portal-control-height);min-height:var(--portal-control-height);border:1px solid var(--portal-control-border);border-radius:9px;padding:9px 11px;background:#fff;cursor:pointer;white-space:nowrap}
+.lead-file-button:focus-within{outline:2px solid #879bb7;outline-offset:1px}
+.lead-file-button input{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;overflow:hidden}
+.lead-add{font-size:12px}
+.lead-referral{border-top:1px solid #d9dde5;padding:17px 20px 14px;background:#f9faff;border-radius:0 0 16px 16px}
+.lead-comment{margin-bottom:12px!important}
+.lead-referral h2{font-size:13px;margin:0 0 9px;color:#515e70}
+.lead-form .lead-routing{grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,.7fr) minmax(125px,1.3fr);gap:10px;margin-bottom:0;align-items:end}
+.lead-routing>[data-lead-submit]{height:var(--portal-control-height);min-height:var(--portal-control-height);font-size:12px;padding:9px 10px;justify-content:center;white-space:nowrap}
+.lead-hint{display:block;font-size:11px;color:#788396;font-weight:400;margin-top:4px}.lead-hint:empty{display:none}
+.lead-errors{color:#9e364a;font-size:12px;line-height:2;padding:12px 20px 0}.lead-errors:empty{display:none}
+.lead-value{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+@media(max-width:1250px){.lead-form .lead-routing{grid-template-columns:repeat(3,minmax(0,1fr))}.lead-routing>[data-lead-submit]{grid-column:1/-1}.lead-form .lead-receive{grid-template-columns:1fr}}
+@media(max-width:600px){.lead-body,.lead-referral{padding:16px}.lead-form .lead-top{grid-template-columns:1fr}.lead-top select{max-width:none}.lead-form .lead-dates{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.lead-dates>.lead-field:first-child{grid-column:1/-1}.lead-form .lead-routing{grid-template-columns:repeat(2,minmax(0,1fr))}.lead-routing>.lead-field:first-child{grid-column:1/-1}.lead-attachment-line{gap:6px}.lead-form .lead-file-button{padding:9px 8px;font-size:11px!important}.lead-form .lead-date input{font-size:16px}.lead-attachment-name{max-width:42%;font-size:10px}.lead-attachment-description{padding-inline-end:6px;gap:4px}}
+
+.intake-submit-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:12px}.intake-submit-actions>button{min-width:120px;height:44px;font-size:13px}.intake-draft-link{font-size:12px;color:#526b94}.intake-draft-summary{margin:18px 0}.intake-draft-summary h2{font-size:15px}
+
+/* Shared request editor: aligned rows, compact local tabs and explicit save actions. */
+[data-lead-workflow] [hidden]{display:none!important}
+.lead-form{--lead-label-width:76px}
+.lead-tabs{display:flex;gap:4px;padding:8px;margin:0;border-bottom:1px solid #dfe5ef;background:#f5f7fc;min-width:0}
+body.enterprise-ui .advert-page .lead-tabs button{flex:1;min-width:0;min-height:40px;height:40px;margin:0;padding:7px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#66758a;box-shadow:none;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+body.enterprise-ui .advert-page .lead-tabs button[aria-selected=true]{background:#fff;color:#211b72;border-color:#dbe2ef;box-shadow:0 2px 6px #24364e08}
+body.enterprise-ui .advert-page .lead-tabs button:focus-visible{outline:2px solid #879bb7;outline-offset:1px}
+.lead-request-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--portal-form-gap);align-items:start;margin-bottom:var(--portal-form-gap)}
+.lead-request-grid .lead-wide{grid-column:span 2}
+.lead-request-grid .lead-customer{margin:0}
+.lead-form .lead-inline{gap:6px;align-items:start}
+body.enterprise-ui .lead-form .lead-inline>label{white-space:normal;font-size:12px;line-height:1.55}
+.lead-form .request-companies{gap:4px;justify-content:flex-start;min-height:var(--portal-control-height)}
+.lead-form .request-company-art{width:54px;height:40px}
+.lead-receive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-bottom:16px}
+.lead-receive-grid .lead-inline{--lead-label-width:98px}
+.lead-receive-address{grid-column:1/-1}
+.lead-tender-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--portal-form-gap);margin-bottom:var(--portal-form-gap)}
+.lead-rial-field{position:relative;min-width:0;border-radius:9px}
+body.enterprise-ui .lead-form .lead-rial-field>input{background:#fff;direction:ltr;text-align:left;padding-inline-end:42px}
+.lead-rial-field:focus-within{outline:2px solid #879bb7;outline-offset:1px}
+.lead-rial-field>span{position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);color:#788396;font-size:12px;pointer-events:none}
+body.enterprise-ui .advert-page .lead-submit-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px}
+body.enterprise-ui .advert-page .lead-submit-actions>button{flex:none;width:auto;min-width:126px;max-width:100%;height:44px;min-height:44px;margin:0;padding:9px 18px;font-size:13px}
+body.enterprise-ui .advert-page .lead-submit-actions>[data-lead-submit]{background:#167479;border-color:#167479;box-shadow:0 3px 8px #16747918}
+body.enterprise-ui .advert-page .lead-submit-actions>[data-lead-submit]:hover{background:#105f64}
+.lead-save-status{padding:0 20px 12px;margin:0}
+.lead-request-items{padding:16px 14px;min-width:0}
+.lead-items-scroll{overflow:auto;max-width:100%}
+.lead-items-table{width:100%;min-width:640px;table-layout:fixed;border-collapse:collapse}
+.lead-items-table th{font-size:12px;color:#66758a;font-weight:600;white-space:normal;text-align:right;padding:8px 5px}
+.lead-items-table td{padding:5px;vertical-align:top;overflow-wrap:anywhere}
+.lead-items-table .item-index{width:36px}.lead-items-table .item-quantity{width:108px}.lead-items-table .item-unit{width:104px}
+.lead-items-table th:nth-child(2){width:30%}
+.lead-items-table input,.lead-items-table select{box-sizing:border-box;width:100%;min-width:0;margin:0;font:inherit;font-size:13px;height:var(--portal-control-height);padding:7px;border:1px solid var(--portal-control-border);border-radius:8px;background:#fff}
+.lead-items-table input[inputmode=decimal]{font-variant-numeric:tabular-nums;text-align:center}
+.lead-item-description{display:flex;align-items:center;gap:6px;min-width:0}
+.lead-item-description>input{flex:1;min-width:0}
+.lead-items-table [data-item-index]{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:20px;font-size:12px;color:#788396}
+body.enterprise-ui .lead-items-table [data-remove-inquiry]{display:inline-flex;align-items:center;justify-content:center;width:22px;height:18px;min-height:0;padding:0;margin:0;border:0;background:transparent;box-shadow:none;font-size:18px;line-height:1;color:#b8324a}
+.lead-items-add{display:flex;justify-content:flex-start;padding:4px 10px}
+body.enterprise-ui .advert-page .lead-items-add>button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;margin:0;font-size:20px;border:1px solid #cedbcc;border-radius:7px;background:#eef5ed;color:#396a46;box-shadow:none}
+.lead-items-panel{min-width:0;padding:16px 14px}
+body.enterprise-ui .advert-page .lead-submit-actions>[data-lead-save]{min-width:110px;height:40px;min-height:40px;padding:7px 14px;background:#edf2f8;border-color:#d6deea;color:#485a75;box-shadow:none}
+body.enterprise-ui .advert-page .lead-submit-actions>[data-lead-save]:hover{background:#e3eaf4;border-color:#b8c6da}
+body.enterprise-ui .advert-page .lead-submit-actions>[data-lead-submit]{min-width:176px;padding-inline:26px}
+@media(min-width:1101px){.advert-page[data-active-lead-tab=items]:not([data-mode=advert]) .advert-layout:not(.advert-layout-single){grid-template-columns:minmax(0,3.05fr) minmax(0,1.05fr)}}
+
+/* Equal row shares and consistent labels in the lead definition panel. */
+.lead-form{--lead-label-width:72px}
+.lead-request-grid>.lead-companies{grid-column:1;grid-row:1;align-self:start}
+.lead-request-grid>.lead-kind{grid-column:2;grid-row:1}
+.lead-request-grid>.lead-request-date{grid-column:3;grid-row:1}
+.lead-request-grid>.lead-customer{grid-column:1/span 2;grid-row:2}
+.lead-request-grid>.lead-deadline{grid-column:3;grid-row:2}
+.lead-request-grid>.lead-subject{grid-column:1/span 2;grid-row:3}
+.lead-request-grid>.lead-number{grid-column:3;grid-row:3}
+.lead-form[data-request-kind=tender] .lead-customer{grid-column:1}
+.lead-form[data-request-kind=tender] .lead-number{grid-column:2;grid-row:2}
+.lead-form .lead-inline{gap:var(--portal-form-label-gap)}
+.lead-form .lead-date{max-width:none}
+.lead-form .request-companies{gap:8px;align-items:center;min-height:var(--portal-control-height)}
+.lead-form .lead-tabs{background:var(--portal-form-neutral)}
+body.enterprise-ui .advert-page .lead-tabs button{height:var(--portal-form-tab-height);min-height:var(--portal-form-tab-height)}
+.lead-form .lead-attachments{border-top:1px solid #d9dde5;padding-top:16px;margin-top:16px}
+.lead-form .lead-attachments legend{float:right;width:100%;margin-bottom:10px;padding:0}
+.lead-form .lead-attachments>[data-lead-attachments]{clear:both}
+.lead-form .lead-referral{background:var(--portal-form-background,var(--portal-form-neutral))}
+@media(max-width:700px){
+ .lead-request-grid,.lead-tender-grid{grid-template-columns:minmax(0,1fr)}
+ .lead-form .lead-request-grid>*{grid-column:1!important;grid-row:auto!important}
+ .lead-request-grid>.lead-companies{order:1}.lead-request-grid>.lead-kind{order:2}.lead-request-grid>.lead-request-date{order:3}.lead-request-grid>.lead-customer{order:4}.lead-request-grid>.lead-deadline{order:5}.lead-request-grid>.lead-subject{order:6}.lead-request-grid>.lead-number{order:7}
+ .lead-form[data-request-kind=tender] .lead-number{order:5}.lead-form[data-request-kind=tender] .lead-deadline{order:6}.lead-form[data-request-kind=tender] .lead-subject{order:7}
+ .lead-form .lead-inline{--lead-label-width:80px}
+ body.enterprise-ui .advert-page .lead-submit-actions>button{min-width:0;padding-inline:14px}
+ .lead-request-items{padding-inline:10px}
+}
+
+/* Optional Edit must not displace Back below the title in record forms. */
+.lead-workflow>.advert-heading{grid-template-columns:minmax(0,1fr) auto auto}
+.lead-workflow>.advert-heading>h1{grid-column:1;grid-row:1}
+.lead-workflow>.advert-heading>.advert-primary{grid-column:2;grid-row:1}
+.lead-workflow>.advert-heading>.portal-back{grid-column:3;grid-row:1}
+
+/* Compact definition rows, equal full-width tabs and a table using its whole panel. */
+.lead-body{padding:16px}.lead-referral{padding:14px 16px 12px}
+.lead-form,.advert-fields>[data-lead-panel]{width:100%;max-width:none;box-sizing:border-box}
+.lead-form .lead-inline{grid-template-columns:var(--lead-label-width) minmax(0,1fr);gap:var(--portal-form-label-gap)}
+.lead-form .lead-inline>label{max-width:none;text-align:right}
+.lead-request-grid .lead-inline,.lead-tender-grid .lead-inline{display:grid;align-items:start;gap:var(--portal-form-label-gap)}
+.lead-request-grid .lead-customer-control,.lead-request-grid .lead-date-field,.lead-tender-grid .lead-date-field,.lead-tender-grid .lead-rial-field{width:100%;min-width:0}
+body.enterprise-ui .lead-request-grid .lead-inline>label,body.enterprise-ui .lead-tender-grid .lead-inline>label{height:var(--portal-control-height);max-width:none}
+.lead-form .lead-grid{gap:12px;margin-bottom:14px}
+.lead-form .lead-companies .request-companies{justify-content:space-between;width:100%}
+.lead-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;box-sizing:border-box;padding:6px;gap:4px}
+body.enterprise-ui .advert-page .lead-tabs button{width:100%;height:var(--portal-form-tab-height);min-height:var(--portal-form-tab-height);padding:5px 8px;font-size:12px}
+.lead-request-items{width:100%;box-sizing:border-box;padding:12px 10px}.lead-items-scroll{width:100%}.lead-items-table{width:100%}
+body.enterprise-ui .advert-page .lead-submit-actions>[data-lead-save]{height:36px;min-height:36px;padding:5px 14px}
+body.enterprise-ui .advert-page .lead-submit-actions>[data-lead-submit]{height:var(--portal-control-height);min-height:var(--portal-control-height);padding:7px 22px}
+.advert-heading-title.portal-form-heading{min-width:0;max-width:min(42vw,620px)}
+.lead-workflow>.advert-heading>.portal-form-heading{grid-column:1;grid-row:1}
+.advert-page[data-mode=advert] .portal-form-context[data-context-form=lead-form]{display:none}
+.advert-mode-tools>.advert-switch,.advert-mode-tools>.advert-switch-form{flex:1 1 0;max-width:none;width:100%}
+.advert-mode-tools>.advert-switch-form>.advert-switch{width:100%;max-width:none}
+body.enterprise-ui .advert-page .advert-toolbar :is(.advert-control,.advert-upload){height:var(--portal-control-height);min-height:var(--portal-control-height);padding-block:7px;font-size:12px}
+/* Intake tools end at the preview edge and follow its narrower items layout. */
+.advert-page[data-advert-intake]:not(.advert-review-page)>.advert-heading{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+.advert-page[data-advert-intake]:not(.advert-review-page) .advert-toolbar{grid-template-columns:112px minmax(0,1.35fr) minmax(90px,1fr);align-items:end}
+.advert-upload-panel{min-width:0}
+.advert-upload-note{margin:0 0 4px;padding:0;border:0;background:transparent;box-shadow:none;font-size:10px;font-weight:400;line-height:1.6;color:#667085;direction:rtl;text-align:right;overflow-wrap:anywhere}
+.advert-upload-note:empty{display:none}
+@media(min-width:1101px){
+ .advert-page[data-advert-intake][data-active-lead-tab=items]:not([data-mode=advert]):not(.advert-review-page)>.advert-heading{grid-template-columns:minmax(0,3.05fr) minmax(0,1.05fr)}
+ .advert-page[data-advert-intake][data-active-lead-tab=items]:not([data-mode=advert]) .advert-toolbar{grid-template-columns:112px minmax(0,1fr)}
+ .advert-page[data-advert-intake][data-active-lead-tab=items]:not([data-mode=advert]) .advert-mode-tools{display:none}
+}
+@media(max-width:1100px){.advert-page[data-advert-intake]:not(.advert-review-page)>.advert-heading{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.advert-page[data-advert-intake]:not(.advert-review-page) .advert-toolbar{grid-template-columns:112px minmax(0,1fr)}}
+.file-preview-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;padding:6px 12px;font-size:11px;color:#667085;line-height:1.8}
+.file-preview-status[hidden]{display:none}.file-preview-status strong{font-size:11px;font-weight:400}
+body.enterprise-ui .file-preview-status button{font-size:11px;min-height:28px;padding:3px 8px}
+@media(min-width:1101px) and (max-width:1550px){.lead-form{--lead-label-width:60px}body.enterprise-ui .lead-request-grid .lead-inline>label,body.enterprise-ui .lead-tender-grid .lead-inline>label{font-size:10px!important;max-width:none}}
+@media(max-width:1100px){.advert-heading-title.portal-form-heading{max-width:100%}}
+
+/* Demand number stays beside subject for every kind, including tenders. */
+.lead-form[data-request-kind=tender] .lead-customer{grid-column:1/span 2}
+.lead-form[data-request-kind=tender] .lead-number{grid-column:3;grid-row:3}
+.lead-tender-grid{align-items:start}.lead-tender-grid .lead-rial-field{width:100%;box-sizing:border-box}
+.lead-items-table .item-documents{width:70px}.lead-items-table .item-unit{width:76px}.lead-items-table th:nth-child(2){width:27%}
+body.enterprise-ui .lead-item-documents{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:36px;width:auto;height:40px;padding:4px;background:#fff;color:#405b83;border:1px solid #d5deeb;border-radius:7px;box-shadow:none;font-size:11px}
+.lead-item-documents svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lead-item-doc-files a{display:block;font-size:11px;overflow-wrap:anywhere}
+.lead-preview-heading{display:flex;align-items:center;gap:4px;padding:6px;min-width:0;flex:none;border-bottom:1px solid #e3e6ec;background:#fff}
+body.enterprise-ui .lead-preview-heading .lead-preview-file-name{box-sizing:border-box;margin:0;box-shadow:none;flex:1 1 0;width:0;min-width:0;height:36px;min-height:36px;border:0!important;border-radius:0;background:transparent!important;color:#414957;font:inherit;font-size:12px;padding:4px;text-overflow:ellipsis}
+.lead-preview-tools.document-toolbar{padding:0;border:0;overflow:visible;gap:2px}.lead-preview-tools.document-toolbar button{width:30px;height:36px;min-height:36px;padding:4px}
+@media(max-width:700px){.lead-form[data-request-kind=tender] .lead-number{order:7}.lead-form[data-request-kind=tender] .lead-deadline{order:5}.lead-form[data-request-kind=tender] .lead-subject{order:6}}
+
+/* The request editor gives dates a wider column and keeps its labels beside inputs. */
+.lead-request-grid{grid-template-columns:minmax(108px,.8fr) minmax(0,1.1fr) minmax(0,1.4fr)}
+.lead-form .lead-kind{--lead-label-width:calc(72px - 2mm)}
+.lead-form[data-request-kind=tender] :is(.lead-customer,.lead-subject,.lead-documents-price,.lead-documents-date){--lead-label-width:calc(72px - 2mm)}
+body.enterprise-ui .lead-documents-date>label{white-space:nowrap;font-size:10px!important}
+body.enterprise-ui .lead-form .portal-calendar-field>input.portal-calendar-input{padding-left:34px!important;padding-right:6px!important;font-size:12px;min-width:0}
+.lead-form .lead-rial-field>span{inset-inline-start:auto;inset-inline-end:11px}
+body.enterprise-ui .lead-form .lead-rial-field>input{padding-left:42px;padding-right:11px;text-align:right}
+.advert-page[data-advert-intake]:not(.advert-review-page) .advert-toolbar{grid-template-columns:112px minmax(0,1fr) 112px}
+.advert-page .advert-mode-tools>.advert-switch,.advert-page .advert-mode-tools>.advert-switch-form,.advert-page .advert-mode-tools>.advert-switch-form>.advert-switch{width:112px;min-width:112px;max-width:112px;flex:none}
+.lead-workflow>.advert-heading{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.lead-workflow>.advert-heading>.portal-back{grid-column:2;grid-row:1;justify-self:end}
+.lead-detail-tools{grid-column:2;grid-row:1;display:flex;align-items:center;gap:10px;justify-content:flex-start}
+.advert-page .advert-heading-title.portal-form-heading{width:100%;max-width:none}
+.advert-page .portal-form-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;align-items:start;gap:12px;min-width:0}
+.advert-page .portal-form-context>[data-context-subject-text],.advert-page .portal-form-context>strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;overflow-wrap:anywhere;text-align:right}
+.lead-form .lead-attachments legend{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+body.enterprise-ui .lead-form .lead-attachments .portal-attachment-add{margin:0;height:28px;min-height:28px}
+body.enterprise-ui .lead-form .lead-attachment-line{display:grid;grid-template-columns:22px minmax(0,1fr) 28px minmax(0,.65fr) 28px;gap:6px;align-items:center}
+.lead-attachment-index{grid-column:1;font-size:11px;color:#788396;text-align:center}
+.lead-attachment-line>.lead-attachment-description{grid-column:2}
+.lead-attachment-line>.lead-file-button{grid-column:3}
+body.enterprise-ui .lead-form .lead-attachment-line>.lead-attachment-name{grid-column:4;max-width:none;min-width:0;font-size:11px;color:#8792a2;font-weight:400;text-decoration:none}
+.lead-attachment-line>[data-remove-attachment]{grid-column:5}
+body.enterprise-ui .portal-lead-readonly :is(input:not([type=hidden]):not([type=radio]),select,textarea),body.enterprise-ui [data-workflow-panel=items] .lead-items-table input:disabled{background:#e9edf2!important;color:#626e7e!important;opacity:1;border-color:#d3d9e2}
+.portal-lead-readonly .lead-attachment-line>.lead-attachment-name{grid-column:3/-1}
+.lead-readonly-state{margin:0;padding:12px 16px 0}
+@media(min-width:1101px) and (max-width:1550px){.lead-form .lead-kind,.lead-form[data-request-kind=tender] :is(.lead-customer,.lead-subject,.lead-documents-price,.lead-documents-date){--lead-label-width:calc(60px - 2mm)}body.enterprise-ui .lead-documents-date>label{font-size:9px!important}}
+@media(min-width:1101px){.advert-page[data-advert-intake][data-active-lead-tab=items]:not([data-mode=advert]) .advert-toolbar{grid-template-columns:112px minmax(0,1fr)}.advert-page[data-advert-intake][data-active-lead-tab=items]:not([data-mode=advert]) .advert-mode-tools{display:none}}
+@media(max-width:1100px){.lead-workflow>.advert-heading{grid-template-columns:minmax(0,1fr)}.lead-detail-tools{grid-column:1;grid-row:2}.lead-workflow>.advert-heading>.portal-back{grid-column:1;grid-row:2}}
+@media(max-width:700px){.lead-request-grid{grid-template-columns:minmax(0,1fr)}.lead-form .lead-kind,.lead-form[data-request-kind=tender] :is(.lead-customer,.lead-subject,.lead-documents-price,.lead-documents-date){--lead-label-width:72px}body.enterprise-ui .lead-form .lead-attachment-line{grid-template-columns:20px minmax(0,1fr) 28px 28px}.lead-attachment-line>[data-remove-attachment]{grid-column:4}body.enterprise-ui .lead-form .lead-attachment-line>.lead-attachment-name{grid-row:2;grid-column:2/-1}.advert-page .portal-form-context{font-size:11px;gap:8px}}
+@media(max-width:600px){.advert-page[data-advert-intake]:not(.advert-review-page) .advert-toolbar{grid-template-columns:112px minmax(0,1fr)}.advert-page .advert-mode-tools{grid-column:1;grid-row:2}.advert-upload-panel{grid-column:2;grid-row:1/span 2;align-self:start}}
+
+/* Lead headings stay within the right form; contact is the leftmost fixed slot. */
+body.enterprise-ui .advert-page .portal-form-heading{flex-wrap:nowrap;gap:1cm;width:100%;min-width:0}
+body.enterprise-ui .advert-page .portal-form-context{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 3.5cm;gap:1cm;min-width:0;max-width:none}
+body.enterprise-ui .advert-page .portal-form-context>[data-context-subject-text]{grid-column:1;grid-row:1;text-align:right}
+body.enterprise-ui .advert-page .portal-form-context>[data-context-contact-text]{grid-column:2;grid-row:1;text-align:right}
+body.enterprise-ui .advert-page .portal-form-context[hidden]{display:none}
+body.enterprise-ui .advert-page .advert-fields>.portal-form-tabs{border-radius:14px 14px 0 0}
+body.enterprise-ui .portal-lead-readonly .lead-attachment-description{background:#e9edf2;border-color:#d3d9e2}
+body.enterprise-ui .portal-lead-readonly .lead-attachment-description>input:not([type=hidden]){background:transparent!important;border-radius:inherit}
+.lead-readonly-state.lead-management-review{text-align:center;color:#b8324a;font-weight:600}
+.lead-detail-actions{padding:0 20px 22px}
+.lead-detail-actions:has(>.handoff-edit-actions){padding-top:18px}
+.lead-detail-actions .handoff-edit-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:0}
+.lead-detail-actions .handoff-edit-actions>form{margin:0}
+body.enterprise-ui .lead-decision [name=decision][value=convert]{background:#246448!important;border-color:#246448!important;color:#fff!important}
+body.enterprise-ui .lead-decision [name=decision][value=convert]:hover{background:#1c523a!important;border-color:#1c523a!important}
+body.enterprise-ui .lead-decision [name=decision][value=close]{background:#b8324a!important;border-color:#b8324a!important;color:#fff!important}
+body.enterprise-ui .lead-decision [name=decision][value=close]:hover{background:#a22b40!important;border-color:#a22b40!important}
+@media(max-width:850px){body.enterprise-ui .advert-page .portal-form-heading{gap:14px}body.enterprise-ui .advert-page .portal-form-context{grid-template-columns:minmax(0,1fr) minmax(0,3.5cm);gap:14px}}
+
+/* Extend the first-row demand type into the available company-cell space. */
+@media(min-width:701px){.lead-form .lead-kind{width:calc(100% + 1cm);margin-inline-start:-1cm}}
+@media(min-width:1101px) and (max-width:1599px){.lead-form .lead-kind{width:calc(100% + 10px);margin-inline-start:-10px}}
+/* State is a flex row; its text alignment alone does not center its content. */
+.lead-readonly-state.lead-management-review{justify-content:center;box-sizing:border-box;width:100%}
+body.enterprise-ui .advert-review-page .advert-ceo-command [data-command-submit]{background:#246448;border-color:#246448;color:#fff;box-shadow:none}
+body.enterprise-ui .advert-review-page .advert-ceo-command [data-command-submit]:hover{background:#1c523a;border-color:#1c523a}

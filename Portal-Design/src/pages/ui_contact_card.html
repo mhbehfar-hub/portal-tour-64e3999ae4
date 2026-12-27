@@ -1,0 +1,57 @@
+<main id="main-content">
+<article class="contact-card-shell" dir="rtl">
+  <header class="contact-card-heading"><div><h1></h1></div><div class="contact-card-actions">
+    <button class="button" type="button">ذخیره</button><a class="button secondary" role="link" tabindex="0">انصراف</a>
+    
+    <a class="button secondary" aria-label="بستن کارت مخاطب" role="link" tabindex="0">بستن</a>
+  </div></header>
+  
+  
+  
+  <div role="alert"></div>
+  <nav class="contact-card-tabs portal-form-tabs" aria-label="بخش‌های کارت مخاطب"><a aria-current="page" role="link" tabindex="0">اطلاعات پایه</a><a role="link" tabindex="0">راه‌های تماس و نشانی‌ها</a><a role="link" tabindex="0">اشخاص مرتبط</a><a role="link" tabindex="0">پیوست مدارک</a></nav>
+  <section id="contact-card-form">
+  <section id="contact-tab-basic" data-contact-panel="basic" class="contact-card-panel">
+    <div class="contact-card-grid"><label>عنوان مخاطب<select id="id_title" name="title" aria-label="عنوان مخاطب" autocomplete="off"><option>پروندهٔ نمونه</option><option>گزینهٔ دوم</option></select></label><label>نام مخاطب<input id="id_name" name="name" aria-label="نام مخاطب" value="گروه نمونه" type="text" autocomplete="off"></label><label>نوع تعامل<select id="id_interaction" name="interaction" aria-label="نوع تعامل" autocomplete="off"><option>انتخاب کنید</option><option>گزینهٔ دوم</option></select></label></div><fieldset class="contact-card-tags"><legend>نوع فعالیت</legend><select id="id_activities" name="activities" aria-label="نوع فعالیت" autocomplete="off"><option>انتخاب کنید</option><option>گزینهٔ دوم</option></select></fieldset>
+    <div class="contact-card-grid"><label>کد ملی<input id="id_national_id" name="national_id" aria-label="کد ملی" value="" type="text" autocomplete="off"></label></div>
+    
+  </section>
+  <section id="contact-tab-channels" data-contact-panel="channels" class="contact-card-panel">
+    
+      <section class="contact-card-repeat"><h2>تلفن</h2><div><div class="contact-card-row"><label>شماره تلفن<input name="phones-0-value" value="نمونه" dir="auto" type="text" autocomplete="off"></label><label>عنوان<input name="phones-0-title" value="پروندهٔ نمونه" type="text" autocomplete="off"></label><label>یادداشت<input name="phones-0-note" value="" type="text" autocomplete="off"></label><button class="secondary" aria-label="حذف ردیف" type="button">×</button></div>
+</div><button class="contact-card-plus secondary" aria-label="افزودن تلفن" type="button">+</button></section>
+      <section class="contact-card-repeat"><h2>فکس</h2><div><div class="contact-card-row"><label>شماره فکس<input name="faxes-0-value" value="" dir="auto" type="text" autocomplete="off"></label><label>عنوان<input name="faxes-0-title" value="" type="text" autocomplete="off"></label><label>یادداشت<input name="faxes-0-note" value="" type="text" autocomplete="off"></label><button class="secondary" aria-label="حذف ردیف" type="button">×</button></div>
+</div><button class="contact-card-plus secondary" aria-label="افزودن فکس" type="button">+</button></section>
+      <section class="contact-card-repeat"><h2>ایمیل</h2><div><div class="contact-card-row"><label>ایمیل<input name="emails-0-value" value="نمونه" dir="auto" type="email" autocomplete="off"></label><label>عنوان<input name="emails-0-title" value="پروندهٔ نمونه" type="text" autocomplete="off"></label><label>یادداشت<input name="emails-0-note" value="" type="text" autocomplete="off"></label><button class="secondary" aria-label="حذف ردیف" type="button">×</button></div>
+</div><button class="contact-card-plus secondary" aria-label="افزودن ایمیل" type="button">+</button></section>
+      <section class="contact-card-repeat"><h2>نشانی</h2><div><div class="contact-card-address"><div class="contact-card-row"><label>استان<input name="addresses-0-province" value="" type="text" autocomplete="off"></label><label>شهر<input name="addresses-0-city" value="" type="text" autocomplete="off"></label><label>عنوان<input name="addresses-0-title" value="پروندهٔ نمونه" type="text" autocomplete="off"></label><button class="secondary" aria-label="حذف نشانی" type="button">×</button></div><label>شرح نشانی<textarea name="addresses-0-text" rows="2" autocomplete="off">متن نمونه</textarea></label><label>یادداشت<input name="addresses-0-note" value="" type="text" autocomplete="off"></label></div>
+</div><button class="contact-card-plus secondary" aria-label="افزودن نشانی" type="button">+</button><datalist id="contact-card-provinces"><option value="{&#x27;display_number&#x27;: &#x27;۱۲۳&#x27;, &#x27;display_index&#x27;: &#x27;۱&#x27;, &#x27;title_fa&#x27;: &#x27;تجهیزات نمونه&#x27;, &#x27;pk&#x27;: 1, &#x27;id&#x27;: 1, &#x27;number&#x27;: &#x27;۱۲۳&#x27;, &#x27;code&#x27;: &#x27;DEMO&#x27;, &#x27;title&#x27;: &#x27;پروندهٔ نمونه&#x27;, &#x27;name&#x27;: &#x27;گروه نمونه&#x27;, &#x27;subject&#x27;: &#x27;درخواست تأمین تجهیزات&#x27;, &#x27;date&#x27;: &#x27;۱۴۰۵/۱۰/۰۶&#x27;, &#x27;body&#x27;: &#x27;متن نمایشی برای بررسی چیدمان سند&#x27;, &#x27;summary&#x27;: &#x27;بررسی درخواست&#x27;, &#x27;description&#x27;: &#x27;توضیحات نمونه&#x27;, &#x27;status&#x27;: &#x27;در حال بررسی&#x27;, &#x27;status_label&#x27;: &#x27;در حال بررسی&#x27;, &#x27;company&#x27;: &#x27;شرکت نمونه&#x27;, &#x27;company_name&#x27;: &#x27;شرکت نمونه&#x27;, &#x27;company_label&#x27;: &#x27;شرکت نمونه&#x27;, &#x27;sender&#x27;: &#x27;واحد ارسال&#x27;, &#x27;recipient&#x27;: &#x27;واحد خرید&#x27;, &#x27;display_name&#x27;: &#x27;کاربر نمونه&#x27;, &#x27;full_name&#x27;: &#x27;کاربر نمونه&#x27;, &#x27;label&#x27;: &#x27;نمونه&#x27;, &#x27;text&#x27;: &#x27;متن نمونه&#x27;, &#x27;value&#x27;: &#x27;نمونه&#x27;, &#x27;customer&#x27;: &#x27;مشتری نمونه&#x27;, &#x27;unit&#x27;: &#x27;فروش&#x27;, &#x27;quantity&#x27;: 3, &#x27;price&#x27;: 1000, &#x27;amount&#x27;: 3000, &#x27;username&#x27;: &#x27;demo&#x27;, &#x27;key&#x27;: &#x27;sample&#x27;, &#x27;url&#x27;: &#x27;#gallery&#x27;}"></datalist></section>
+    
+  </section>
+  <section id="contact-tab-relations" data-contact-panel="relations" class="contact-card-panel">
+    <div class="contact-card-grid contact-card-relation-columns"><section class="contact-card-repeat"><h2>پروندهٔ نمونه</h2><div></div><button class="contact-card-plus secondary" aria-label="افزودن ارتباط پروندهٔ نمونه" type="button">+</button></section></div>
+    <div class="contact-card-grid"></div>
+  </section>
+  <section id="contact-tab-documents" data-contact-panel="documents" class="contact-card-panel">
+    <div class="contact-card-documents"><section class="contact-card-document"><div><nav class="document-toolbar" aria-label="ابزار نمایش سند">
+<a class="document-download" aria-label="دانلود سند" title="دانلود سند" role="link" tabindex="0"></a>
+<button class="document-print" aria-label="چاپ سند" title="چاپ سند" disabled="" type="button"></button>
+</nav>
+
+</div><div><label>نوع مدرک<input name="documents-0-type" value="" type="text" autocomplete="off"></label><label>شرح مدرک<input name="documents-0-description" value="توضیحات نمونه" type="text" autocomplete="off"></label><button class="secondary" aria-label="حذف پیوست از کارت" type="button">حذف از کارت</button></div></section></div>
+    <div><div class="contact-card-upload"><label>مدرک<input name="uploads-0-file" type="file" autocomplete="off" disabled=""></label><label>نوع مدرک<input name="uploads-0-type" type="text" autocomplete="off"></label><label>شرح مدرک<input name="uploads-0-description" type="text" autocomplete="off"></label><button class="secondary" aria-label="حذف مدرک انتخابی" type="button">×</button></div></div><button class="contact-card-plus secondary" aria-label="افزودن مدرک" type="button">+</button><p class="contact-card-hint">PDF، PNG یا JPEG؛ حداکثر ۱۹ مگابایت. نوع مدرک و شرح هر پیوست الزامی است.</p>
+  </section>
+  </section>
+  <details class="contact-card-origins"><summary>اطلاعات و کارت‌های منبع</summary><div class="contact-card-grid"></div><div class="contact-card-actions"><a role="link" tabindex="0"></a></div></details>
+
+<details class="contact-card-origins"><summary>سابقهٔ یکپارچه‌سازی و نام‌های قبلی</summary>
+<section class="contact-card-fact">
+<h3>ثبت نام‌های قبلی</h3>
+<small></small><p></p>
+
+
+</section></details>
+
+
+</article>
+</main>

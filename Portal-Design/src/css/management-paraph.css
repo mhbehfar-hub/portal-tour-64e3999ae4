@@ -1,0 +1,39 @@
+.management-paraph-section { overflow-wrap:anywhere; container-type:inline-size; }
+.management-paraph-editor {
+  display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(max-content,1fr);
+  align-items:start; gap:12px;
+}
+body.enterprise-ui .management-paraph-editor textarea { width:100%; min-width:0; min-height:84px; resize:vertical; }
+.management-paraph-section p { white-space:pre-wrap; }
+.management-paraph-destination { font-size:.9em; }
+.management-paraph-routing {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:8px; min-inline-size:0;
+}
+body.enterprise-ui .management-paraph-routing > label { margin:0; white-space:nowrap; }
+body.enterprise-ui .management-paraph-routing :is(select,.opportunity-select-trigger) { min-inline-size:0; width:100%; }
+body.enterprise-ui .management-paraph-actions {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+}
+body.enterprise-ui .management-paraph-actions button[type=submit] { inline-size:auto; min-inline-size:0; margin:0; }
+body.enterprise-ui .management-paraph-editor label.management-paraph-hidden {
+  display:flex; align-items:center; gap:8px; margin:0; width:fit-content; white-space:nowrap;
+}
+body.enterprise-ui .management-paraph-editor .management-paraph-hidden > input[role=switch] {
+  appearance:none; position:relative; flex:none; box-sizing:border-box;
+  width:34px; min-width:34px; height:19px; min-height:19px;
+  padding:0; margin:0; border:1px solid #7d8ba1; border-radius:999px;
+  background:#dce1e8; cursor:pointer;
+}
+.management-paraph-hidden input[role=switch]::before {
+  content:""; position:absolute; inset-block-start:2px; inset-inline-start:2px;
+  width:13px; height:13px; border-radius:50%; background:#fff;
+}
+body.enterprise-ui .management-paraph-editor .management-paraph-hidden > input[role=switch]:checked { background:#235d4a; border-color:#235d4a; }
+.management-paraph-hidden input[role=switch]:checked::before { inset-inline-start:17px; }
+body.enterprise-ui .management-paraph-editor .management-paraph-hidden > input[role=switch]:focus-visible { outline:2px solid #325582 !important; outline-offset:2px; }
+@container (max-width:760px) {
+  .management-paraph-editor { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:680px) {
+  .management-paraph-editor { grid-template-columns:minmax(0,1fr); }
+}

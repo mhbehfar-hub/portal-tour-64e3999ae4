@@ -1,0 +1,13 @@
+.document-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;direction:rtl;padding:6px;background:#fff;border-bottom:1px solid #e3e6ec;min-width:0;flex:none;color:#414957;font-size:12px}
+.document-toolbar .document-pager,.document-toolbar .document-zoom-tools{display:inline-flex;align-items:center;gap:3px;flex:none}
+.document-toolbar button,.document-toolbar .document-download{display:inline-flex;align-items:center;justify-content:center;min-height:30px;min-width:27px;padding:4px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;line-height:1;cursor:pointer;box-shadow:none;text-decoration:none}
+.document-toolbar button:hover,.document-toolbar .document-download:hover{background:#eef1f7}.document-toolbar button:disabled,.document-toolbar [aria-disabled=true]{opacity:.3;cursor:default;pointer-events:none}
+.document-toolbar button:focus-visible,.document-toolbar a:focus-visible,.document-toolbar select:focus-visible{outline:2px solid #536e9a;outline-offset:1px}
+.document-toolbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.document-toolbar output{white-space:nowrap;min-width:35px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;direction:ltr}
+.document-toolbar .document-fit{padding:5px 7px;white-space:nowrap;font-size:11px}
+.document-toolbar select.document-choice{flex:1 1 190px;width:0;min-width:76px;max-width:none;height:36px;min-height:36px;margin:0;padding:5px 8px;border:1px solid #dfe3eb;border-radius:7px;background:#fff;color:inherit;font:inherit;font-size:12px;box-sizing:border-box}
+.document-toolbar .document-download{margin-inline-start:auto}.document-toolbar .document-choice~.document-download{margin-inline-start:0}
+.document-toolbar [hidden],.document-toolbar[hidden]{display:none!important}.document-pannable{cursor:grab!important;touch-action:pan-x pan-y}.document-pannable.document-dragging{cursor:grabbing!important;user-select:none}.document-pannable img{cursor:inherit!important;user-select:none;-webkit-user-drag:none}
+[data-letter-documents] [data-native-document-tools]{display:none!important}
+@media(max-width:440px){.document-toolbar{gap:3px;padding:6px 4px}.document-toolbar .document-pager,.document-toolbar .document-zoom-tools{gap:1px}.document-toolbar [data-doc-zoom]{display:none}.document-toolbar select.document-choice{min-width:64px;font-size:11px}}

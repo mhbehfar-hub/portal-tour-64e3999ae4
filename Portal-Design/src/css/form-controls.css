@@ -1,0 +1,374 @@
+/* Shared form controls: row removal never looks like a primary action. */
+:root {
+  --portal-control-height: 40px;
+  --portal-control-border: #c8cdd7;
+  --portal-row-remove-color: #b8324a;
+  --portal-grass-green: #32CD32;
+  --portal-pistachio-green: #ADFF2F;
+  --portal-request-red: #D30000;
+  --portal-form-neutral: #f4f5f7;
+  --portal-form-blue: #e7eefb;
+  --portal-form-orange: #fff0e3;
+  --portal-form-gap: 12px;
+  --portal-form-label-gap: 4px;
+  --portal-form-tab-height: 36px;
+}
+body.enterprise-ui button:is(.incoming-remove, .request-row-remove, .profile-remove, [data-contact-remove], [data-remove-line]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 32px;
+  width: 32px;
+  min-width: 32px;
+  height: var(--portal-control-height);
+  min-height: var(--portal-control-height);
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--portal-row-remove-color) !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  font: inherit;
+  font-size: 24px !important;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+}
+body.enterprise-ui button:is(.incoming-remove, .request-row-remove, .profile-remove, [data-contact-remove], [data-remove-line]):hover {
+  color: #96263a !important;
+  background: transparent !important;
+}
+body.enterprise-ui button:is(.incoming-remove, .request-row-remove, .profile-remove, [data-contact-remove], [data-remove-line]):focus-visible {
+  outline: 2px solid var(--portal-row-remove-color);
+  outline-offset: 2px;
+}
+body.enterprise-ui button:is(.incoming-remove, .request-row-remove, .profile-remove, [data-contact-remove], [data-remove-line])[hidden] {
+  display: none !important;
+}
+body.enterprise-ui .letter-request .request-row-control {
+  grid-template-columns: minmax(0, 1fr) 32px;
+  column-gap: 8px;
+  align-items: center;
+}
+
+/* Canonical back control for forms; destination stays in the href, never the label. */
+body.enterprise-ui a.portal-back{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:112px!important;min-width:112px!important;max-width:112px!important;height:var(--portal-control-height)!important;min-height:var(--portal-control-height)!important;padding:9px 11px!important;border:1px solid var(--portal-control-border)!important;border-radius:9px!important;background:#fff!important;color:#211d75!important;font:inherit;font-size:12px!important;font-weight:600!important;line-height:1.5!important;text-decoration:none;box-shadow:none!important;white-space:nowrap;flex-shrink:0}
+body.enterprise-ui a.portal-back:hover{background:#f4f6fb!important}
+body.enterprise-ui a.portal-back:focus-visible{outline:2px solid #879bb7;outline-offset:2px}
+/* Searchable choices are shared with future contact and personnel fields. */
+select[data-portal-combobox][hidden]{display:none!important}.portal-combo{position:relative;min-width:0;width:100%}.portal-combo-list{position:absolute;inset-inline:0;top:calc(100% + 5px);z-index:60;max-height:240px;overflow:auto;background:#fff;border:1px solid #c8cdd7;border-radius:9px;box-shadow:0 6px 20px #19274220;padding:4px}.portal-combo-list[hidden]{display:none}.portal-combo-up .portal-combo-list{top:auto;bottom:calc(100% + 5px)}body.enterprise-ui .portal-combo-list button{display:block;width:100%;min-height:38px;padding:8px 10px;border:0;border-radius:6px;box-shadow:none;background:#fff;color:#293449;font:inherit;font-size:12px;font-weight:400;text-align:start;white-space:normal;overflow-wrap:anywhere;cursor:pointer}body.enterprise-ui .portal-combo-list button:hover,body.enterprise-ui .portal-combo-list button[aria-selected=true]{background:#edf1f8;color:#211d75}.portal-combo-list p{font-size:12px;padding:8px;margin:0;color:#626b78}
+
+/* Single-line entry controls share one height; multi-line text and file/radio controls keep their own layout. */
+body.enterprise-ui .portal-entry-form :is(input[type=text],input[type=search],input[type=email],input[type=tel],input[type=url],input[type=number],input[type=password],select:not([multiple])){height:var(--portal-control-height);min-height:var(--portal-control-height);box-sizing:border-box}
+
+/* One confirmation for leaving an unsaved entry; No keeps the live form intact. */
+body.enterprise-ui dialog.portal-exit-dialog{box-sizing:border-box;width:min(420px,calc(100vw - 32px));max-width:420px;padding:26px;border:1px solid #dce1ea;border-radius:18px;background:#fff;color:#303744;box-shadow:0 20px 70px #14203930}
+.portal-exit-dialog::backdrop{background:#1c294352;backdrop-filter:blur(3px)}
+body.enterprise-ui .portal-exit-dialog h2{margin:0 0 24px;font-size:16px;font-weight:600;line-height:1.9;text-align:center}
+.portal-exit-actions{display:flex;justify-content:center;gap:12px}
+body.enterprise-ui .portal-exit-actions button{width:112px;min-height:44px;margin:0;padding:9px 16px;border:1px solid #c8cdd7;border-radius:9px;background:#fff;color:#211d75;font:inherit;font-weight:600;box-shadow:none;cursor:pointer}
+body.enterprise-ui .portal-exit-actions .portal-exit-no{background:#211d75;color:#fff;border-color:#211d75}
+body.enterprise-ui .portal-exit-actions button:focus-visible{outline:2px solid #879bb7;outline-offset:3px}
+body.enterprise-ui .advert-switch[aria-disabled=true],body.enterprise-ui .advert-switch:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+
+/* Company logos reflect only the choices authorized by each server form. */
+.portal-company-choices{display:flex;align-items:center;gap:14px;min-height:44px}.portal-company-choice{display:block!important;position:relative;cursor:pointer;margin:0!important;flex:0 0 74px}.portal-company-choice input{position:absolute!important;opacity:0;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important}.portal-company-choice .request-company-art{display:block;width:74px;height:48px;object-fit:contain;filter:grayscale(1);opacity:.5;transition:opacity .15s,filter .15s}.portal-company-choice input:checked+.request-company-art{filter:none;opacity:1}.portal-company-choice input:focus-visible+.request-company-art{outline:2px solid #3e5b92;outline-offset:4px;border-radius:8px}.portal-company-choice input:disabled+.request-company-art{cursor:default}
+.form-management-opinions{border:0;background:transparent;box-shadow:none;padding:0;color:#246448;margin:18px 0;line-height:2}.form-management-opinions p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}.form-management-opinions strong{font-weight:600}
+
+/* Shared form means the data panel; file displays retain their own surface. */
+[data-company-theme=AS]{--portal-form-background:var(--portal-form-blue);--portal-submit-background:#425baa;--portal-submit-hover:#3b5299;--portal-submit-ink:#fff}
+[data-company-theme=MN]{--portal-form-background:var(--portal-form-orange);--portal-submit-background:#f25b28;--portal-submit-hover:#dd5324;--portal-submit-ink:#23150f}
+body.enterprise-ui :is(.portal-entry-form,.portal-form-surface,.advert-fields,.incoming-fields,.request-fields),
+body.enterprise-ui .portal-entry-form>.card{background:var(--portal-form-background,var(--portal-form-neutral))!important}
+body.enterprise-ui :is(.portal-entry-form,.portal-form-surface) :is(.lead-referral,.incoming-footer){background:var(--portal-form-background,var(--portal-form-neutral))}
+/* Local tabs keep a neutral strip; the company surface begins below its divider. */
+body.enterprise-ui .portal-tabbed-form{background:var(--portal-form-neutral)!important}
+body.enterprise-ui .portal-tabbed-form>:is([role=tabpanel],.lead-errors,.lead-save-status){background:var(--portal-form-background,var(--portal-form-neutral))}
+body.enterprise-ui :is(.portal-entry-form,.portal-form-surface) :is(.lead-tabs,[role=tablist],.portal-form-tabs){background:var(--portal-form-neutral)!important}
+body.enterprise-ui :is(.request-company,.portal-company-choice){width:var(--portal-control-height)!important;flex:0 0 var(--portal-control-height)!important}
+body.enterprise-ui .request-company-art{width:30px!important;height:30px!important;object-fit:contain;display:block}
+.portal-form-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--portal-form-gap)}
+.portal-form-row>[data-field-width=third]{grid-column:span 2}
+.portal-form-row>[data-field-width=two-thirds]{grid-column:span 4}
+.portal-form-row>[data-field-width=half]{grid-column:span 3}
+.portal-form-row>[data-field-width=full]{grid-column:1/-1}
+body.enterprise-ui :is(.portal-entry-form,.portal-form-surface) button:is(.portal-save-control,[data-lead-save],[data-incoming-save],[name=action][value=save],[name=action][value=save_draft],[name=action][value=save_review]){box-shadow:none!important;height:36px!important;min-height:36px!important;padding-block:5px!important}
+body.enterprise-ui :is(button,input):is(.portal-save-control,[data-portal-action=save],[data-lead-save],[data-incoming-save],[name=action][value=save],[name=action][value=save_draft],[name=action][value=save_review]){
+  background:var(--portal-grass-green)!important;
+  border-color:#227225!important;
+  color:#112813!important;
+}
+body.enterprise-ui :is(button,input):is(.portal-save-control,[data-portal-action=save]):hover:not(:disabled){
+  border-color:#112813!important;
+}
+body.enterprise-ui :is(.portal-add-control,[data-portal-action=add]):not(.portal-save-control){
+  color:var(--portal-grass-green)!important;
+}
+body.enterprise-ui :is(.portal-entry-form,.portal-form-surface):is([data-company-theme=AS],[data-company-theme=MN]) .portal-submit-control{background:var(--portal-submit-background)!important;border-color:var(--portal-submit-background)!important;color:var(--portal-submit-ink)!important;box-shadow:none!important}
+body.enterprise-ui :is(.portal-entry-form,.portal-form-surface):is([data-company-theme=AS],[data-company-theme=MN]) .portal-submit-control:hover{background:var(--portal-submit-hover)!important;border-color:var(--portal-submit-hover)!important}
+@media(max-width:600px){.portal-form-row{grid-template-columns:minmax(0,1fr)}.portal-form-row>[data-field-width]{grid-column:1}}
+
+/* Compact captions and company choices share the full width of their row cell. */
+body.enterprise-ui .portal-entry-form :is(label,legend),body.enterprise-ui :is(.lead-field>label,.letter-record-data dt){font-size:11px!important;line-height:1.6;text-align:right}
+body.enterprise-ui .portal-entry-form :is(input:not([type=hidden]):not([type=radio]):not([type=file]),select,textarea){padding-block:7px}
+body.enterprise-ui :is(.request-company,.portal-company-choice){height:var(--portal-control-height);display:flex!important;align-items:center;justify-content:center}
+body.enterprise-ui .portal-entry-form :is(.request-companies,.portal-company-choices){width:100%;justify-content:flex-start;gap:calc(1cm - 10px);min-height:var(--portal-control-height)}
+.portal-form-heading{display:flex;align-items:baseline;gap:14px;min-width:0}
+.portal-form-heading>h1{flex:none;margin:0}
+.portal-form-context{display:inline-flex;align-items:baseline;gap:9px;min-width:0;font:inherit;font-size:12px;line-height:1.7;color:#697485}
+.portal-form-context[hidden]{display:none}
+.portal-form-context>[data-context-subject-text]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.portal-form-context>strong{font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.portal-form-context[data-heading-company=AS]{color:#415ba9}
+.portal-form-context[data-heading-company=MN]{color:#d45721}
+.portal-file-status{flex:none;padding:0 12px;font-size:11px;line-height:1.8;color:#667085;overflow-wrap:anywhere}
+.portal-file-status:empty{display:none}
+body.enterprise-ui .portal-entry-form :is(.lead-file-button,.incoming-file-button,.request-attachment-upload,.portal-attachment-add){display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;min-width:28px;height:var(--portal-control-height);min-height:var(--portal-control-height);padding:0!important;margin:0;border:0!important;border-radius:4px;background:transparent!important;color:var(--portal-grass-green);box-shadow:none!important;font-size:22px!important;font-weight:400;line-height:1;cursor:pointer}
+body.enterprise-ui .portal-entry-form .portal-attachment-add{margin-top:5px;height:28px;min-height:28px}
+body.enterprise-ui .portal-entry-form :is(.lead-file-button,.incoming-file-button,.request-attachment-upload,.portal-attachment-add):focus-visible{outline:2px solid #779b84;outline-offset:2px}
+body.enterprise-ui .portal-entry-form :is(.lead-attachment-line,.incoming-attachment-line,.request-attachment-control){display:grid;grid-template-columns:minmax(0,1fr) 28px 28px;gap:5px;align-items:center}
+body.enterprise-ui .portal-entry-form :is(.lead-attachment-description,.incoming-attachment-description,.request-attachment-description){width:100%;min-width:0;height:var(--portal-control-height);min-height:var(--portal-control-height);gap:8px;padding-inline:0 8px}
+body.enterprise-ui .portal-entry-form :is(.lead-attachment-description,.incoming-attachment-description,.request-attachment-description)>input:not([type=hidden]){flex:1 1 60%;min-width:0;width:0;border:0!important;box-shadow:none!important;background:transparent!important}
+body.enterprise-ui .portal-entry-form :is(.lead-attachment-name,.incoming-attachment-name,[data-request-file-name]){max-width:40%;border:0!important;font-size:11px}
+body.enterprise-ui .portal-entry-form .request-attachment-row .request-line{grid-template-columns:minmax(0,1fr)}
+.request-attachment-row .request-file-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.enterprise-ui .portal-entry-form .request-attachment-remove{grid-column:3}
+@media(max-width:650px){.portal-form-heading{flex-wrap:wrap;gap:4px 10px}.portal-form-context{max-width:100%;font-size:11px}}
+
+/* Canonical form tabs: one equal track per visible tab, at the form's current
+   width. Grid owns counting/resizing; no viewport math or observer is needed. */
+body.enterprise-ui .portal-form-tabs {
+  display: grid !important;
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+  grid-auto-flow: column !important;
+  grid-auto-columns: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  gap: 4px !important;
+  padding: 6px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #dfe5ef !important;
+  border-radius: 0 !important;
+  background: var(--portal-form-neutral, #f4f5f7) !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+body.enterprise-ui .portal-form-tabs > :is(a, button, label) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  align-self: stretch !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: var(--portal-form-tab-height, 36px) !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 5px 8px !important;
+  padding-inline: min(8px, 4%) !important;
+  gap: 4px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #66758a !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  cursor: pointer;
+}
+body.enterprise-ui .portal-form-tabs > :is(a, button, label):hover {
+  background: #ffffffa6 !important;
+  color: #211b72 !important;
+}
+body.enterprise-ui .portal-form-tabs > :is([aria-selected=true], [aria-pressed=true], [aria-current=page]),
+body.enterprise-ui #letter-tab-fields:checked ~ .portal-form-tabs > label[for=letter-tab-fields],
+body.enterprise-ui #letter-tab-send:checked ~ .portal-form-tabs > label[for=letter-tab-send] {
+  background: #fff !important;
+  color: #211b72 !important;
+  border-color: #dbe2ef !important;
+  box-shadow: 0 2px 6px #24364e08 !important;
+}
+body.enterprise-ui .portal-form-tabs > :is(a, button, label):focus-visible {
+  outline: 2px solid #879bb7 !important;
+  outline-offset: 1px !important;
+}
+body.enterprise-ui .portal-form-tabs > :is(a, button, label):is(:disabled, [aria-disabled=true]) {
+  opacity: .5;
+  cursor: not-allowed;
+}
+body.enterprise-ui .portal-form-tabs[hidden],
+body.enterprise-ui .portal-form-tabs > [hidden] {
+  display: none !important;
+}
+
+/* Non-form tabs share the longest caption's width and stay at the right. */
+body.enterprise-ui :is(.secretariat-result-tabs,.personal-inbox-tabs,.customer-tabs,.ws-tabs,.record-tabs),
+body.enterprise-ui .portal-form-tabs.form-history-tabs {
+  display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;
+  grid-auto-columns:1fr!important;width:max-content!important;max-width:100%!important;
+  justify-content:start!important;gap:0!important;padding:0!important;overflow-x:auto!important;
+  direction:rtl;box-sizing:border-box;
+}
+body.enterprise-ui :is(.secretariat-result-tabs,.personal-inbox-tabs,.customer-tabs,.ws-tabs,.record-tabs)>*,
+body.enterprise-ui .portal-form-tabs.form-history-tabs>button {
+  min-width:max-content!important;width:100%!important;white-space:nowrap!important;padding:9px 14px!important;
+}
+/* Form tabs meet the adjacent file toolbar at the very top of the panel. */
+:root{--portal-panel-toolbar-height:50px}
+body.enterprise-ui .portal-form-tabs:not(.form-history-tabs){
+  background:#eff1f4!important;border:0!important;border-top:0!important;
+  min-height:var(--portal-panel-toolbar-height)!important;height:var(--portal-panel-toolbar-height)!important;box-sizing:border-box;
+}
+body.enterprise-ui .request-fields>.portal-form-tabs {
+  width:calc(100% + 44px)!important;max-width:none!important;margin:-22px -22px 18px!important;
+  padding:4px 6px!important;border-radius:12px 12px 0 0!important;
+}
+body.enterprise-ui :is(.document-toolbar,.request-preview-tools){
+  min-height:var(--portal-panel-toolbar-height)!important;height:var(--portal-panel-toolbar-height)!important;
+  box-sizing:border-box!important;flex-shrink:0;
+}
+body.enterprise-ui .portal-form-heading{align-items:center;flex-wrap:wrap}
+body.enterprise-ui .portal-form-context{display:inline-grid;grid-template-columns:3.5cm 4cm;gap:.5cm;align-items:center;max-width:100%}
+body.enterprise-ui .portal-form-context>[data-context-contact-text],
+body.enterprise-ui .portal-form-context>[data-context-subject-text]{
+  width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.7;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-align:center;
+}
+body.enterprise-ui .portal-form-context[hidden]{display:none}
+.letter-direction-label>.secretariat-table-arrow{display:inline-block;width:24px;height:24px;flex:none;vertical-align:middle}
+.secretariat-table-arrow-incoming{color:#bc3544}.secretariat-table-arrow-outgoing{color:#3f825e}
+@media(max-width:650px){
+ body.enterprise-ui .request-fields>.portal-form-tabs{width:calc(100% + 32px)!important;margin:-16px -16px 16px!important}
+ body.enterprise-ui .portal-form-context{grid-template-columns:minmax(0,3.5cm) minmax(0,4cm);gap:10px}
+}
+
+/* STYLE-FORMS-V1 — «سبک فرم‌هامون», FORM_STYLE_GUIDE_FA.md.
+   These tokens extend the existing form components; no business field is moved. */
+:root {
+  --portal-style-half-columns: minmax(0,55fr) minmax(0,45fr);
+  --portal-style-large-columns: minmax(0,70fr) minmax(0,30fr);
+  --portal-style-panel-gap: 22px;
+  --portal-style-control-radius: 999px;
+  --portal-style-text-radius: 18px;
+  --portal-style-control-line: #cbd7ed;
+  --portal-style-control-paper: #fbfcff;
+  --portal-style-locked-paper: #edf0f7;
+  --portal-style-ink: #172646;
+  --portal-style-locked-ink: #34425e;
+  --portal-style-section-line: #6f809b;
+  --portal-style-label-width: 72px;
+}
+@media screen {
+  .portal-form-layout:not([hidden]) { display:grid;grid-template-columns:1fr;gap:var(--portal-style-panel-gap); }
+  html body.enterprise-ui main#main-content [data-portal-form-style] {
+    --letter-label-width: var(--portal-style-label-width);
+    --lead-label-width: var(--portal-style-label-width);
+    --portal-style-section-line: #6f809b;
+    min-width: 0;
+  }
+  html body.enterprise-ui main#main-content [data-portal-form-style][data-company-theme=AS] { --portal-style-section-line:#556c9a; }
+  html body.enterprise-ui main#main-content [data-portal-form-style][data-company-theme=MN] { --portal-style-section-line:#996041; }
+  html body.enterprise-ui main#main-content [data-portal-form-style] :is(
+    input:not([type]),input[type=text],input[type=search],input[type=email],input[type=tel],
+    input[type=url],input[type=number],input[type=password],input[type=date],input[type=time],
+    input[type=datetime-local],select:not([multiple])
+  ):not(:is(.lead-attachment-description,.incoming-attachment-description,.request-attachment-description)>input) {
+    box-sizing:border-box; min-width:0;
+    height:var(--portal-control-height); min-height:var(--portal-control-height);
+    border:1px solid var(--portal-style-control-line)!important;
+    border-radius:var(--portal-style-control-radius)!important;
+    background:var(--portal-style-control-paper)!important; color:var(--portal-style-ink);
+    font:inherit; font-size:12px; box-shadow:none!important;
+  }
+  html body.enterprise-ui main#main-content [data-portal-form-style] :is(textarea,select[multiple]) {
+    box-sizing:border-box; min-width:0; min-height:var(--portal-control-height);
+    border:1px solid var(--portal-style-control-line)!important;
+    border-radius:var(--portal-style-text-radius)!important;
+    background:var(--portal-style-control-paper)!important; color:var(--portal-style-ink);
+    font:inherit; font-size:12px; line-height:1.75; box-shadow:none!important;
+  }
+  html body.enterprise-ui main#main-content [data-portal-form-style] :is(input:not([type=hidden]),textarea,select):is([readonly],:disabled) {
+    background:var(--portal-style-locked-paper)!important; color:var(--portal-style-locked-ink)!important;
+    -webkit-text-fill-color:var(--portal-style-locked-ink); opacity:1;
+  }
+  /* A file description is one composite frame; its inner input stays frameless. */
+  html body.enterprise-ui main#main-content [data-portal-form-style] :is(.lead-attachment-description,.incoming-attachment-description,.request-attachment-description) {
+    border-radius:var(--portal-style-control-radius)!important;
+  }
+  html body.enterprise-ui main#main-content [data-portal-form-style] :is(.lead-attachment-description,.incoming-attachment-description,.request-attachment-description)>input {
+    border:0!important; background:transparent!important; box-shadow:none!important;
+  }
+  html body.enterprise-ui main#main-content [data-portal-form-style] :is(label,legend) {
+    font-size:11px!important; line-height:1.6; text-align:right;
+  }
+  html body.enterprise-ui main#main-content [data-portal-form-style] :is(.request-section-divider,.incoming-attachment-divider,.lead-attachments,.lead-referral,.opportunity-unit-opinion,.qrf-attachments,.qrf-extra) {
+    border-block-start:2px solid var(--portal-style-section-line); padding-block-start:12px;
+  }
+  html body.enterprise-ui main#main-content [data-portal-form-style] :is(h2,h3,legend) { font-weight:650; }
+  html body.enterprise-ui main#main-content [data-portal-form-style] .lead-inline { --lead-label-width:var(--portal-style-label-width); }
+  html body.enterprise-ui main#main-content [data-portal-form-style] .qrf-percent input { padding-left:52px; }
+  html body.enterprise-ui main#main-content [data-portal-form-style] [hidden] { display:none!important; }
+  html body.enterprise-ui main#main-content [data-portal-form-style].portal-entry-form>.qw-panel { background:var(--portal-form-background,var(--portal-form-neutral))!important; }
+}
+/* Keep each family's existing one-column breakpoint and its DOM/reading order. */
+@media screen and (min-width:1101px) {
+  html body.enterprise-ui:not(.ux-focus) main#main-content :is(.request-layout,.incoming-layout,.advert-layout:not(.advert-layout-single),.opportunity-native-layout,.qrf-layout,.portal-form-layout)[data-portal-form-layout=half] {
+    grid-template-columns:var(--portal-style-half-columns)!important; gap:var(--portal-style-panel-gap);
+  }
+  html body.enterprise-ui:not(.ux-focus) main#main-content :is(.request-layout,.incoming-layout,.opportunity-native-layout,.qrf-layout,.advert-layout:not(.advert-layout-single),.portal-form-layout)[data-portal-form-layout=large] {
+    grid-template-columns:var(--portal-style-large-columns)!important; gap:var(--portal-style-panel-gap);
+  }
+  html body.enterprise-ui main#main-content .advert-page[data-active-lead-tab=items]:not([data-mode=advert]) .advert-layout:not(.advert-layout-single)[data-portal-form-layout] {
+    grid-template-columns:var(--portal-style-large-columns)!important;
+  }
+  html body.enterprise-ui main#main-content .incoming-registration-heading { grid-template-columns:var(--portal-style-half-columns); }
+  html body.enterprise-ui main#main-content .advert-page[data-advert-intake]:not(.advert-review-page)>.advert-heading { grid-template-columns:var(--portal-style-half-columns); }
+  html body.enterprise-ui main#main-content .opportunity-workflow[data-advert-intake]>.advert-heading { grid-template-columns:var(--portal-style-large-columns); }
+  html body.enterprise-ui main#main-content .advert-page[data-advert-intake][data-active-lead-tab=items]:not([data-mode=advert]):not(.advert-review-page)>.advert-heading { grid-template-columns:var(--portal-style-large-columns); }
+  html body.enterprise-ui main#main-content [data-portal-form-style] .qrf-field label { flex-basis:var(--portal-style-label-width); }
+}
+@media screen and (min-width:1001px) {
+  html body.enterprise-ui main#main-content .letter-record-layout[data-portal-form-layout=half] { grid-template-columns:var(--portal-style-half-columns)!important; gap:var(--portal-style-panel-gap); }
+  html body.enterprise-ui main#main-content .letter-record-layout[data-portal-form-layout=large] { grid-template-columns:var(--portal-style-large-columns)!important; gap:var(--portal-style-panel-gap); }
+}
+@media screen and (min-width:951px) {
+  html body.enterprise-ui:not(.ux-focus) main#main-content .ux-doc-workspace[data-portal-form-layout=half] { grid-template-columns:var(--portal-style-half-columns)!important; gap:var(--portal-style-panel-gap); }
+  html body.enterprise-ui:not(.ux-focus) main#main-content .ux-doc-workspace[data-portal-form-layout=large] { grid-template-columns:var(--portal-style-large-columns)!important; gap:var(--portal-style-panel-gap); }
+  html body.enterprise-ui:not(.ux-focus) main#main-content .ux-doc-workspace[data-portal-form-layout]>.ux-doc-actions { grid-column:1;grid-row:1; }
+  html body.enterprise-ui:not(.ux-focus) main#main-content .ux-doc-workspace[data-portal-form-layout]>.ux-doc-main { grid-column:2;grid-row:1; }
+}
+@media screen {
+  html body.enterprise-ui main#main-content .intake-review-workspace[data-portal-form-layout=half] { grid-template-columns:var(--portal-style-half-columns)!important; }
+  html body.enterprise-ui main#main-content .intake-review-workspace[data-portal-form-layout=large] { grid-template-columns:var(--portal-style-large-columns)!important; }
+}
+
+.portal-file-list{min-width:0;border:0;padding:0;margin:0}
+.portal-file-list legend{display:flex;align-items:center;gap:12px;font-weight:700}
+.portal-file-list .portal-file-row{display:grid;grid-template-columns:24px minmax(0,1fr) 32px minmax(0,1fr) 32px;align-items:center;gap:8px;margin-block:10px}
+.portal-file-list .portal-file-row input[type=text]{width:100%;min-width:0;box-sizing:border-box;border-radius:999px!important;height:40px}
+.portal-file-list .portal-file-picker{position:relative;overflow:hidden}
+.portal-file-list .portal-file-picker input[type=file]{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:pointer;margin:0!important;padding:0!important}
+.portal-file-list .portal-file-picker:focus-within{outline:2px solid #2854bd}
+.portal-file-list .portal-file-row bdi{overflow-wrap:anywhere;min-width:0}
+.portal-file-list .portal-file-row .errorlist{grid-column:1/-1}
+@media(max-width:650px){
+  .portal-file-list .portal-file-row{grid-template-columns:20px minmax(0,1fr) 32px 32px}
+  .portal-file-list .portal-file-row bdi{grid-column:2/-1;grid-row:2}
+  .portal-file-list .request-row-remove{grid-column:4;grid-row:1}
+}

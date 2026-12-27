@@ -1,0 +1,196 @@
+
+
+
+
+
+
+
+
+<main id="main-content">
+<div class="letter-request letter-compose">
+<header><div class="portal-form-heading letter-compose-heading">
+<h1 class="letter-direction-label"><span class="letter-heading-mark"><b>شرکت نمونه</b></span>
+تقاضای نامه</h1>
+<span class="portal-form-context"><strong dir="auto"></strong><span dir="auto">درخواست تأمین تجهیزات</span></span>
+
+
+</div><a class="portal-back" role="link" tabindex="0">بازگشت</a></header>
+<div class="request-layout">
+<section class="card request-fields ux-dirty-form portal-entry-form" id="request-letter-form">
+
+<p role="status" hidden=""></p>
+<input id="id_version" name="version" aria-label="version" value="" type="text" autocomplete="off">
+
+
+
+
+<div class="request-top">
+<fieldset aria-label="انتخاب شرکت"><div class="request-companies"></div></fieldset>
+<div class="request-send" role="group" aria-label="جهت ارسال"><span>جهت ارسال</span><div class="request-send-choices"></div><div class="delivery-options" hidden="">
+<button type="button">
+فیزیکی</button>
+<button type="button">
+الکترونیکی</button>
+</div>
+
+<small hidden="" role="alert">حداقل یک روش ارسال را انتخاب کنید.</small>
+
+
+</div>
+<div class="request-field request-physical-method"><label for="id_physical_method">نحوه ارسال فیزیکی</label><select id="id_physical_method" name="physical_method" aria-label="نحوه ارسال فیزیکی" autocomplete="off"><option>انتخاب کنید</option><option>گزینهٔ دوم</option></select></div>
+</div>
+<div class="request-field request-recipient"><label for="id_recipient">مخاطب</label><div class="request-recipient-control"><select id="id_recipient" name="recipient" aria-label="مخاطب" autocomplete="off"><option>واحد خرید</option><option>گزینهٔ دوم</option></select></div></div>
+<div class="request-person-fields">
+<div class="request-field request-choice-field">
+<label for="id_attention_title">عنوان</label>
+<div class="request-choice-control"><input id="id_attention_title" name="attention_title" aria-label="عنوان" value="" type="text" autocomplete="off"><button class="secondary request-choice-toggle" aria-label="نمایش فهرست عنوان" aria-expanded="false" type="button">⌄</button></div>
+<datalist id="id_attention_title-options"></datalist>
+<div class="request-choice-options" role="listbox" hidden=""></div>
+<small class="request-contact-status" role="status"></small>
+
+</div>
+
+<div class="request-field"><label for="id_attention">شخص مخاطب</label><div class="compose-person"><input id="id_attention" name="attention" aria-label="شخص مخاطب" value="" type="text" autocomplete="off"><select id="id_attention_person" name="attention_person" aria-label="شخص مخاطب" autocomplete="off"><option>انتخاب کنید</option><option>گزینهٔ دوم</option></select></div></div>
+<div class="request-field request-choice-field">
+<label for="id_position">سمت</label>
+<div class="request-choice-control"><input id="id_position" name="position" aria-label="سمت" value="" type="text" autocomplete="off"><button class="secondary request-choice-toggle" aria-label="نمایش فهرست سمت" aria-expanded="false" type="button">⌄</button></div>
+<datalist id="id_position-options"></datalist>
+<div class="request-choice-options" role="listbox" hidden=""></div>
+<small class="request-contact-status" role="status"></small>
+
+</div>
+
+</div>
+<div class="request-field"><label for="id_subject">موضوع</label><input id="id_subject" name="subject" aria-label="موضوع" value="درخواست تأمین تجهیزات" type="text" autocomplete="off"></div>
+<div class="request-field request-body-field"><div class="request-body-heading"><label for="id_body">متن نامه</label><a aria-controls="letter-personal-texts" role="link" tabindex="0"><i data-lucide="notebook-pen"></i><span>متن‌های آماده</span></a></div><textarea rows="4" id="id_body" name="body" aria-label="متن نامه" autocomplete="off">متن نمایشی برای بررسی چیدمان سند</textarea></div>
+<hr class="request-section-divider"><section class="request-electronic" hidden="">
+<div class="request-electronic-grid">
+<div class="request-field request-electronic-method"><label for="id_electronic_method">electronic method</label><input id="id_electronic_method" name="electronic_method" aria-label="electronic method" value="" type="text" autocomplete="off"></div>
+<div class="request-field request-email-column" hidden="">
+<div class="request-electronic-heading"><label for="request-email-to-1">آدرس ایمیل</label><button class="portal-attachment-add" aria-label="افزودن آدرس ایمیل" title="افزودن آدرس ایمیل" type="button">+</button></div>
+<div><div class="request-email-row"><input name="electronic_to" id="request-email-to-" value="" dir="ltr" aria-label="آدرس ایمیل " type="email" autocomplete="off"><button class="request-row-remove" aria-label="حذف آدرس ایمیل" hidden="" type="button">×</button></div></div>
+</div>
+<div class="request-field request-email-column" hidden="">
+<div class="request-electronic-heading"><label for="request-email-bcc-1">آدرس ایمیل BCC</label><button class="portal-attachment-add" aria-label="افزودن آدرس ایمیل BCC" title="افزودن آدرس ایمیل BCC" type="button">+</button></div>
+<div><div class="request-email-row"><input name="electronic_bcc" id="request-email-bcc-" value="" dir="ltr" aria-label="آدرس ایمیل BCC " type="email" autocomplete="off"><button class="request-row-remove" aria-label="حذف آدرس ایمیل BCC" hidden="" type="button">×</button></div></div>
+</div>
+<div class="request-field" hidden=""><label for="id_electronic_messenger">electronic messenger</label><input id="id_electronic_messenger" name="electronic_messenger" aria-label="electronic messenger" value="" type="text" autocomplete="off"></div>
+<div class="request-field" hidden=""><label for="id_electronic_mobile">electronic mobile</label><div class="request-number-entry" dir="ltr"><span class="request-number-prefix">۰۹</span><input id="id_electronic_mobile" name="electronic_mobile" aria-label="electronic mobile" value="" type="text" autocomplete="off"></div></div>
+<div class="request-field request-electronic-fax" hidden=""><label for="id_electronic_fax">electronic fax</label><div class="request-number-entry" dir="ltr"><span class="request-number-prefix">+۹۸</span><input id="id_electronic_fax" name="electronic_fax" aria-label="electronic fax" value="" type="text" autocomplete="off"></div><span role="status"></span></div>
+</div><hr class="request-section-divider">
+</section>
+
+<fieldset class="request-repeat-group"><legend><span>رونوشت‌ها</span><button class="request-add-row portal-attachment-add" id="request-add-cc" aria-label="افزودن رونوشت" title="افزودن رونوشت" type="button">+</button></legend><div id="request-cc-rows"><div class="request-cc-row request-line"><label class="request-cc-label" for="request-cc-text-1">رونوشت ۱۲۳</label><div class="request-row-control"><input id="request-cc-text-1" name="cc_text" value="متن نمونه" type="text" autocomplete="off"><select id="request-cc-1" name="cc_parties" aria-label="انتخاب مخاطب رونوشت ۱۲۳" autocomplete="off"><option value=""></option><option value="نمونه" selected="">گروه نمونه</option></select><button class="request-row-remove request-cc-remove" aria-label="حذف رونوشت" title="حذف رونوشت" type="button"><span>×</span></button></div></div></div></fieldset>
+<hr class="request-section-divider"><fieldset class="request-repeat-group"><legend><span>پیوست‌ها</span><button class="request-add-row portal-attachment-add" id="request-add-attachment" aria-label="افزودن ردیف پیوست" title="افزودن ردیف پیوست" type="button">+</button></legend><div id="request-attachment-rows"><div class="request-attachment-row">
+
+<div class="request-line request-standard-attachment"><label for="request-description-1" class="request-file-label" aria-label="شماره پیوست">۱۲۳</label><div class="request-attachment-control">
+<div class="request-attachment-description"><input id="request-description-1" name="attachment_description_1" value="توضیحات نمونه" aria-label="شرح پیوست" type="text" autocomplete="off">
+
+</div><label class="request-attachment-upload" aria-label="بارگذاری فایل پیوست" title="بارگذاری فایل پیوست">+<input id="request-file-1" name="letter_file_1" aria-label="انتخاب فایل پیوست" type="file" autocomplete="off" disabled=""></label><bdi dir="ltr" hidden=""><span dir="auto"></span><span></span></bdi>
+<button class="request-row-remove request-attachment-remove" aria-label="حذف پیوست" title="حذف پیوست" type="button"><span>×</span></button></div></div>
+</div>
+</div><input id="id_attachments" name="attachments" aria-label="attachments" value="" type="text" autocomplete="off"></fieldset>
+<hr class="request-section-divider">
+
+<section class="management-paraph-section">
+  <h2 id="management-paraph-heading">پاراف مدیریت</h2>
+  
+    
+    <ol class="management-paraphs">
+      
+        <li><strong>:</strong> <time></time>
+          <p>متن نمایشی برای بررسی چیدمان سند</p>
+          
+        </li>
+      
+    </ol>
+  
+  
+</section>
+
+
+<hr class="request-section-divider">
+<fieldset class="request-repeat-group request-related"><legend><span>مرتبط با</span><button class="request-add-row portal-attachment-add" id="request-related-add" aria-label="افزودن پروندهٔ مرتبط" title="افزودن پروندهٔ مرتبط" type="button">+</button></legend>
+<input id="id_related_case_ids" name="related_case_ids" aria-label="related case ids" value="" type="text" autocomplete="off"><div id="request-related-rows"><div class="request-related-row"><span class="request-related-value"><small></small> <bdi></bdi> <span>&lt;Input Id=&quot;Id_Related_Rows&quot; Name=&quot;Related_Rows&quot; Aria-Label=&quot;Related Rows&quot; Value=&quot;&quot;&gt;</span></span><button aria-label="حذف ارتباط" type="button">×</button></div></div><p id="request-related-notice" role="status" hidden=""></p>
+</fieldset>
+
+
+<hr class="request-section-divider"><div class="request-field request-note"><label for="id_preparer_note">یادداشت تنظیم‌کننده</label><textarea rows="4" id="id_preparer_note" name="preparer_note" aria-label="توضیح تنظیم‌کننده نامه" autocomplete="off"></textarea></div>
+<hr class="request-section-divider">
+<div class="request-actions"><div class="request-submit-actions"><button name="action" value="submit" class="letter-referral-action compose-approve" type="button">ارسال جهت تایید</button><button name="action" value="save" class="secondary" type="button">ذخیره برای خودم</button></div><div class="action-contact-control">
+
+<label class="action-contact-switch"><input id="id_action_contact_enabled" name="action_contact_enabled" aria-label="اقدام‌کننده" value="" type="text" autocomplete="off"><span class="action-contact-track"></span><span>اقدام‌کننده</span></label>
+
+
+<button class="action-contact-choice" hidden="" type="button">انتخاب واحد</button>
+<div id="id_action_contact_enabled_options" class="action-contact-options" hidden="">
+<label for="id_action_contact_unit">کدام واحد را انتخاب می‌کنید؟</label>
+<input id="id_action_contact_unit" name="action_contact_unit" aria-label="کدام واحد؟" value="" type="text" autocomplete="off">
+</div>
+
+</div>
+
+</div>
+</section>
+<aside class="ux-compose-preview" id="request-page-preview" aria-label="نمای نامه">
+<div class="portal-file-status"><p id="request-preview-status" role="status">برای نمایش نامه، شرکت را انتخاب کنید.</p>
+<button id="request-preview-retry" class="secondary" hidden="" type="button">تلاش دوبارهٔ پیش‌نمایش</button></div>
+
+<p role="status" hidden=""></p>
+<button class="secondary" hidden="" type="button">تلاش دوبارهٔ نمایش پیوست</button>
+<nav class="document-toolbar" aria-label="ابزار نمایش سند">
+<span class="document-pager">
+<button aria-label="صفحهٔ قبل" title="صفحهٔ قبل" disabled="" type="button"></button>
+<output aria-label="صفحهٔ جاری از کل صفحات">—</output>
+<button aria-label="صفحهٔ بعد" title="صفحهٔ بعد" disabled="" type="button"></button>
+</span>
+<select class="document-choice" aria-label="انتخاب نامه اصلی یا پیوست" autocomplete="off"><option value="original">نامه اصلی</option></select>
+<span class="document-zoom-tools">
+<button aria-label="کوچک‌نمایی" title="کوچک‌نمایی" type="button">−</button>
+<output aria-label="بزرگ‌نمایی">۱۰۰٪</output>
+<button aria-label="بزرگ‌نمایی" title="بزرگ‌نمایی" type="button">+</button>
+<button class="document-fit" title="نمایش کامل صفحه در کادر" type="button">تمام صفحه</button>
+</span>
+<a class="document-download" aria-label="دانلود سند" title="دانلود سند" role="link" tabindex="0"></a>
+<button class="document-print" aria-label="چاپ سند" title="چاپ سند" disabled="" type="button"></button>
+</nav>
+
+
+
+<div>
+<div class="request-preview-tools" role="toolbar" aria-label="بزرگ‌نمایی و صفحه‌های نامه">
+<button id="request-preview-zoom-in" aria-label="بزرگ‌نمایی" title="بزرگ‌نمایی" disabled="" type="button"><i data-lucide="zoom-in"></i></button>
+<button id="request-preview-zoom-out" aria-label="کوچک‌نمایی" title="کوچک‌نمایی" disabled="" type="button"><i data-lucide="zoom-out"></i></button>
+<button id="request-preview-fit" aria-label="نمایش کامل صفحه" title="نمایش کامل صفحه" disabled="" type="button"><i data-lucide="scan"></i></button>
+<output id="request-preview-zoom" aria-label="میزان بزرگ‌نمایی">—</output>
+<div id="request-preview-pager" hidden=""><button id="request-preview-previous" aria-label="صفحهٔ قبل" title="صفحهٔ قبل" type="button"><i data-lucide="chevron-right"></i></button><output id="request-preview-page"></output><button id="request-preview-next" aria-label="صفحهٔ بعد" title="صفحهٔ بعد" type="button"><i data-lucide="chevron-left"></i></button></div>
+</div>
+
+<div id="request-preview-viewport"><div id="request-preview-sheet"></div></div><span id="request-cc-preview" hidden=""></span></div></aside>
+
+</div></div>
+
+
+<dialog id="letter-personal-texts" class="letter-personal-texts">
+<header><div class="personal-texts-heading"><i data-lucide="notebook-pen"></i><h2 id="letter-personal-texts-heading">متن‌های آماده</h2></div><button class="personal-texts-close" aria-label="بستن" type="button">×</button></header>
+<div class="personal-texts-columns">
+<aside class="personal-texts-titles"><div class="personal-texts-filter"><label class="ux-visually-hidden" for="personal-text-search">جستجوی متن‌های آماده</label><input id="personal-text-search" placeholder="جستجوی عنوان یا متن" type="search" autocomplete="off"><label class="ux-visually-hidden" for="personal-text-unit">واحد</label><select id="personal-text-unit" aria-label="واحد متن‌های آماده" autocomplete="off"></select></div><div role="listbox" aria-label="متن‌های مشترک واحدها"></div><button class="personal-texts-add" aria-label="افزودن متن آماده" title="متن جدید" type="button">+</button></aside>
+<section class="personal-texts-editor"><div class="personal-texts-editor-heading"><span class="personal-text-unit-tag"></span><span class="personal-texts-editor-hint">متن انتخاب‌شده پس از انتقال به نامه قابل ویرایش است</span></div><label class="ux-visually-hidden" for="personal-text-title">عنوان متن آماده</label><input id="personal-text-title" placeholder="عنوان متن" disabled="" type="text" autocomplete="off"><label class="ux-visually-hidden" for="personal-text-body">متن آماده</label><textarea id="personal-text-body" rows="13" placeholder="متن آماده را اینجا بنویسید" disabled="" autocomplete="off"></textarea><div class="personal-texts-editor-actions"><button disabled="" type="button">استفاده در نامه</button><button class="secondary" disabled="" type="button">ذخیره متن</button><button class="personal-texts-delete" hidden="" type="button"><i data-lucide="trash-2"></i>حذف</button></div></section>
+</div>
+<footer><p role="status"></p><button class="secondary" hidden="" type="button">بارگذاری دوباره</button></footer>
+<details class="personal-texts-manager" hidden=""><summary>مدیر متن‌های واحد</summary><label class="ux-visually-hidden" for="personal-text-manager">عضو مسئول</label><select id="personal-text-manager" aria-label="مدیر متن‌های واحد" autocomplete="off"></select><button class="secondary" type="button">ثبت مسئول این واحد</button></details>
+</dialog>
+
+
+
+
+
+<dialog id="letter-related-dialog" class="letter-related-dialog" dir="rtl">
+<header><h2 id="letter-related-heading">انتخاب پروندهٔ مرتبط</h2><button aria-label="بستن" type="button">×</button></header>
+<div class="related-picker-layout"><aside aria-label="نوع پرونده"><div id="letter-related-menus"></div></aside>
+<section><label for="letter-related-search">جستجو در پرونده‌های قابل دسترسی</label><input id="letter-related-search" type="search" autocomplete="off"><p id="letter-related-status" role="status"></p><div id="letter-related-results" aria-label="پرونده‌های قابل دسترسی"></div><button id="letter-related-more" hidden="" type="button">نمایش بیشتر</button></section></div>
+<footer><button class="secondary" type="button">انصراف</button><button id="letter-related-confirm" disabled="" type="button">تأیید انتخاب</button></footer>
+</dialog>
+
+
+</main>

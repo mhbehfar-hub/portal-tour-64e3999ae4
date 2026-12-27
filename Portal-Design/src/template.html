@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-portal-appearance="glass" data-portal-glass-menu="dropdown" data-fd-lab>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@DIGEST@@'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرور آفلاین طراحی پرتال</title>
+<style id="review-styles"></style>
+<style>
+@font-face{font-family:ReviewFont;src:local("IRANSansX"),local("IRANSansX Regular"),local("IRANSans")}
+body.enterprise-ui{margin:0;min-height:100vh;font-family:ReviewFont,Tahoma,sans-serif;background:var(--portal-glass-wallpaper,linear-gradient(130deg,#dcdafa,#e4f3ff))}
+#review-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 2vw;background:#f8fbfff5;color:#18284b;position:relative;z-index:2;font:14px/1.8 ReviewFont,Tahoma,sans-serif}
+#review-bar :is(button,input,select){border-radius:24px;padding:7px 13px;border:1px solid #cfdcf3;background:white;color:#1a376d;font:inherit;max-width:100%;min-width:0}
+#review-bar #review-pages{flex:1;min-width:min(270px,90vw)}
+#review-bar [aria-pressed=true]{background:#244fae;color:white}
+#review-info{font-size:12px;color:#496087}
+#review-actions{display:flex;gap:5px;flex-wrap:wrap}
+#review-actions:empty{display:none}
+#main-content [hidden]{display:none!important}
+#main-content a[role=link]{cursor:pointer}
+#main-content .sample-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+#main-content .sample-fields p{display:grid;gap:6px;align-content:start}
+#main-content .sample-fields p:has(textarea){grid-column:1/-1}
+#main-content .samplePaper{background:white;padding:10%;min-height:360px;line-height:2.5}
+#main-content dialog{max-width:90vw;max-height:85vh;overflow:auto}
+#main-content .contact-card-tabs [aria-selected=true]{background:#254b9e;color:white}
+</style>
+</head>
+<body class="enterprise-ui">
+<nav id="review-bar" aria-label="مرور آفلاین">
+<strong>طراحی توسعه <bdi>0.15.57</bdi></strong>
+<input type="search" id="review-search" placeholder="جست‌وجوی صفحه یا فیلد" aria-label="جست‌وجو">
+<button id="review-prev">قبلی</button>
+<select id="review-pages" aria-label="صفحات، فرم‌ها و تب‌ها"></select>
+<button id="review-next">بعدی</button>
+<button id="review-b" aria-pressed="true">B</button>
+<span id="review-info" role="status"></span>
+<details><summary>گزارش پوشش</summary><div id="review-report"></div></details>
+<div id="review-actions"></div>
+</nav>
+<div class="shell"><main id="main-content"></main></div>
+<script type="application/json" id="review-data">@@DATA@@</script>
+<script type="application/json" id="review-rules">@@RULES@@</script>
+<script>@@VIEWER@@</script>
+</body></html>

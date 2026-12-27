@@ -1,0 +1,12 @@
+/* Shared typography; font selection comes from font-library.css. */
+html body,body.enterprise-ui,body input,body select,body textarea,body button,body code,body pre{font-family:var(--portal-ui-font),Tahoma,sans-serif;font-synthesis:none}
+body.enterprise-ui{font-size:14px;line-height:1.9;font-weight:400}
+body.enterprise-ui h1{font-size:25px;line-height:1.65;font-weight:700;letter-spacing:normal}
+body.enterprise-ui h2{font-size:17px;line-height:1.8;font-weight:700}
+body.enterprise-ui h3{font-size:15px;font-weight:700}
+body.enterprise-ui strong,body.enterprise-ui b,body.enterprise-ui th{font-weight:700}
+body.enterprise-ui label{font-size:13px;line-height:1.8}
+body.enterprise-ui .stat{font-weight:700;letter-spacing:normal}
+body.enterprise-ui .ux-letter-body,body.enterprise-ui .ux-paper{font-family:var(--portal-letter-font),Tahoma,sans-serif;font-size:15px;line-height:2}
+body.enterprise-ui #ux-letter-form textarea,body.enterprise-ui #ux-letter-form input[name="subject"],body.enterprise-ui #ux-letter-form input[name="attention"]{font-family:var(--portal-letter-font),Tahoma,sans-serif}
+@media(max-width:700px){body.enterprise-ui h1{font-size:22px}body.enterprise-ui input,body.enterprise-ui select,body.enterprise-ui textarea{font-size:16px}}

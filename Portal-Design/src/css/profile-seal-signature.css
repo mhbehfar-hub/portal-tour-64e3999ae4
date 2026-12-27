@@ -1,0 +1,37 @@
+.profile-seals-signatures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;direction:rtl}
+.profile-seals-signatures>.card{min-width:0;margin:0;padding:24px}
+.profile-seals-signatures .profile-signature-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0}
+.profile-seals-signatures .profile-signature-row>div{min-width:0}
+.profile-seals-signatures .profile-signature-title-line{display:flex;align-items:center;gap:12px}
+.profile-seals-signatures .profile-signature-title-line input{flex:1;min-width:0}
+.profile-seals-signatures .profile-signature-preview{object-fit:contain;max-width:140px;max-height:85px;background:repeating-conic-gradient(#eee 0% 25%,#fff 0% 50%) 0/14px 14px}
+.profile-seals-signatures input:not([type=checkbox]):not([type=hidden]),.profile-seals-signatures select,.profile-seals-signatures textarea{box-sizing:border-box;width:100%;max-width:100%;min-height:44px}
+.profile-seals-signatures input[type=checkbox]{width:auto;min-height:0;margin-inline-end:6px}
+.signature-date-choice label,.seal-active-choice,.handwriting-confirm{display:block}
+.signature-date-choice small{display:block;margin-top:8px}
+.signature-add-actions,.profile-seals-signatures .form-actions{display:flex;flex-wrap:wrap;gap:10px}
+.profile-company-seal-row{border:0;border-bottom:1px solid #d5dbea;padding:20px 0;margin:0 0 20px;max-width:none;display:grid;gap:12px}
+.profile-company-seal-row fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.profile-company-seal-row fieldset>div{min-width:0}
+.profile-company-seal-row fieldset:disabled{opacity:1}
+.profile-company-seal-row .seal-preview-box{min-height:110px;display:flex;align-items:center;justify-content:center;align-self:stretch;background:transparent}
+.profile-company-seal-row .seal-preview-box img{display:block;width:auto;max-width:100%;height:auto;max-height:150px;object-fit:contain;background:transparent}
+.profile-company-seal-row>p{margin:0}
+.profile-company-seals>[data-seal-add]{margin-top:8px}
+.profile-handwriting{margin-top:24px;border-top:1px solid #d5dbea;padding-top:20px}
+.profile-handwriting summary{cursor:pointer;font-weight:600;min-height:44px}
+.handwriting-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.handwriting-tools{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.handwriting-tools button{min-width:42px;min-height:40px;padding:6px 10px}.handwriting-tools button[aria-pressed=true]{outline:3px solid #5276b5;outline-offset:1px}
+.handwriting-editor canvas{width:100%;height:auto;display:block;border:1px solid #c1cadb;touch-action:none;cursor:crosshair;direction:ltr;background:repeating-conic-gradient(#eee 0% 25%,#fff 0% 50%) 0/14px 14px}
+.handwriting-editor canvas:focus{outline:2px solid #5276b5}
+.handwriting-coordinates{direction:ltr;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0;padding:10px;border:1px solid #c1cadb;border-radius:10px}
+.handwriting-coordinates legend{direction:rtl}.handwriting-coordinates button{grid-column:1/-1}
+.handwriting-thumbnails{display:flex;flex-wrap:wrap;gap:10px;direction:ltr;margin:16px 0}
+.handwriting-thumbnails figure{margin:0;text-align:center;width:52px}.handwriting-thumbnails canvas{height:45px;width:50px;object-fit:contain}
+.handwriting-result{display:block;object-fit:contain;max-width:100%;max-height:200px;margin:18px 0;background:repeating-conic-gradient(#eee 0% 25%,#fff 0% 50%) 0/14px 14px}
+.profile-seals-signatures [hidden]{display:none!important}.profile-seals-signatures [role=status]{min-height:1.5em}
+@media(max-width:1100px){.profile-seals-signatures{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.profile-seals-signatures>.card{padding:16px}.handwriting-inputs{grid-template-columns:minmax(0,1fr)}.profile-seals-signatures .profile-signature-preview{max-width:100px}}
+
+@media(max-width:560px){.profile-company-seal-row fieldset{grid-template-columns:minmax(0,1fr)}}

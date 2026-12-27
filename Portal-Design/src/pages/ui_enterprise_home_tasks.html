@@ -1,0 +1,71 @@
+<main id="main-content">
+
+<div class="ws-root">
+
+<section id="ws-save" hidden=""><input name="revision" value="" type="text" autocomplete="off"></section>
+<div class="ws-toolbar"><div class="ws-title"><h1>میز کار</h1></div>
+<div class="ws-actions">
+
+
+<button class="ws-icon" aria-label="اعلان‌ها:  مورد" type="button"><i data-lucide="bell"></i><span class="ws-count"></span></button></div></div>
+<p class="ws-save-status" role="status"></p>
+
+<section class="ws-welcome">
+  <div class="ws-welcome-copy">
+    <div class="ws-greeting">
+      <a class="ws-photo" aria-label="پروفایل من" role="link" tabindex="0"><i data-lucide="user-round"></i></a>
+      <h2>سلام </h2>
+    </div>
+    <p>، خسته نباشید.</p>
+    <div class="ws-care"><i data-lucide="coffee"></i><span></span></div>
+    <a role="link" tabindex="0"> نامه در کارتابل شماست ←</a>
+  </div>
+  <section class="ws-calendar" aria-label="تقویم امروز">
+    <div class="ws-date-pair">
+      <div><span>شمسی</span><time></time></div>
+      <div><span>میلادی</span><time></time></div>
+    </div>
+    <div class="ws-calendar-actions">
+      <a role="link" tabindex="0">تقویم کامل</a>
+      <button class="secondary ws-text-button" type="button">ثبت برنامه</button>
+    </div>
+  </section>
+  <section class="ws-clock-card" aria-label="ساعت‌ها">
+    <div class="ws-clock"><span class="ws-clock-top">۱۲</span><span class="ws-clock-right">۳</span><span class="ws-clock-bottom">۶</span><span class="ws-clock-left">۹</span><span class="ws-hand ws-hour"></span><span class="ws-hand ws-minute"></span><span class="ws-hand ws-second"></span><b></b></div>
+    <div class="ws-clock-primary"><span>تهران</span><time class="ws-digital"></time></div>
+    <button class="ws-text-button" type="button">تغییر نوع ساعت</button>
+    <ul class="ws-world-clocks">
+      <li>
+        <span>نمونه</span><time class="ws-digital"></time>
+        <section>
+          
+          <button class="secondary icon-button ws-clock-remove" aria-label="حذف ساعت نمونه" title="حذف ساعت نمونه" type="button">×</button>
+        </section>
+      </li>
+    </ul>
+    
+      <details class="ws-clock-add"><summary>+ افزودن ساعت</summary>
+        <section>
+          
+          <label for="ws-city">شهر و کشور</label><select id="ws-city" name="value" autocomplete="off"><option value="">انتخاب شهر</option><option value="demo">نمونه</option></select>
+          <button class="secondary" type="button">افزودن</button>
+        </section>
+      </details>
+    
+  </section>
+</section>
+<div class="ws-links"><a role="link" tabindex="0">نمای کلی</a><a role="link" tabindex="0">همهٔ وظایف</a><a role="link" tabindex="0">یادداشت‌های شخصی</a><a role="link" tabindex="0">جلسات و قرارها</a><a role="link" tabindex="0">تولد همکاران</a><a role="link" tabindex="0">مناسبت‌ها</a><a role="link" tabindex="0">اطلاعیه‌ها</a></div>
+<section class="ws-card ws-management">
+<div class="ws-card-heading"><h2>همهٔ وظایف من</h2></div><div class="ws-inline-stats"><span> باز</span><span> بسته</span><span> بدون زمان</span></div>
+<div class="ws-tablewrap"><table class="ws-table"><thead><tr><th>عنوان / مسئول</th><th>وضعیت</th><th>اولویت</th><th>مهلت</th><th>چک‌لیست</th></tr></thead><tbody><tr><td><a role="link" tabindex="0">تجهیزات نمونه</a><small>بدون مسئول</small></td><td></td><td><span class="ws-badge ws-priority-"></span></td><td>بدون زمان</td><td>—</td></tr></tbody></table></div>
+</section>
+
+<div class="ws-grid"><section class="ws-card ws-panel ws-panel-sample" hidden=""><div class="ws-card-heading"><h2>پروندهٔ نمونه</h2><div class="ws-layout-controls"><button class="ws-icon" aria-label="پروندهٔ نمونه به بالا" type="button">↑</button><button class="ws-icon" aria-label="پروندهٔ نمونه به پایین" type="button">↓</button><button class="ws-icon" aria-label="پنهان‌کردن پروندهٔ نمونه" type="button">×</button></div></div><div class="ws-panel-body">
+
+</div><button class="ws-resize" aria-label="تغییر اندازهٔ پروندهٔ نمونه" title="برای تغییر اندازه بکشید" type="button">↙</button></section></div>
+
+<dialog id="ws-item-dialog" class="ws-dialog"><div class="ws-dialog-heading"><h2>ثبت یادداشت و برنامه</h2><button class="ws-icon" aria-label="بستن" type="button">×</button></div><section class="ws-form" id="ws-item-form"><div class="ws-actions"><button type="button">ذخیره</button><button class="secondary" type="button">انصراف</button></div></section></dialog>
+<dialog id="ws-notifications" class="ws-dialog"><div class="ws-dialog-heading"><h2>اعلان‌ها و یادآورها</h2><button class="ws-icon" aria-label="بستن" type="button">×</button></div><a class="ws-notification" role="link" tabindex="0"> نامهٔ دیده‌نشده در کارتابل</a>
+<a class="ws-notification" role="link" tabindex="0"><b>پروندهٔ نمونه</b><small></small></a><a class="ws-notification" role="link" tabindex="0"><b>پروندهٔ نمونه</b><small>اطلاعیه · </small></a><p class="ws-muted">یادآورها هنگام باز بودن این صفحه نمایش داده می‌شوند.</p></dialog>
+
+</div></main>

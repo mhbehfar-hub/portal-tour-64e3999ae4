@@ -1,0 +1,137 @@
+/* Intake workbench, scoped to lead/advert pages; portal chrome and letter form stay shared. */
+.advert-page{--advert-ink:#191970;--advert-line:#dce1ec;--advert-muted:#667085;--advert-radius:16px;--advert-label-width:100px;--advert-pair-gap:24px;direction:rtl}
+.advert-page [hidden]{display:none!important}
+.advert-heading,.advert-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+.advert-heading{align-items:center;margin-bottom:16px}.advert-heading h1{margin:0}
+.advert-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:stretch;min-width:0}
+body.enterprise-ui .advert-page .advert-control,body.enterprise-ui .advert-page .advert-upload{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:0;padding:10px 15px;margin:0;box-sizing:border-box;border:1px solid var(--advert-line);border-radius:11px;background:#fff;color:var(--advert-ink);font:inherit;font-size:13px;font-weight:500;line-height:1.6;text-decoration:none;box-shadow:0 2px 4px #18264a03;cursor:pointer;white-space:nowrap;direction:rtl;transition:background .15s,border-color .15s}
+body.enterprise-ui .advert-page .advert-control:hover,body.enterprise-ui .advert-page .advert-upload:hover{border-color:#aab8d2;background:#f7f8ff}
+.advert-page svg{width:18px;height:18px;flex-shrink:0;stroke-width:1.8}
+.advert-upload-form{min-width:0;display:flex;gap:8px}.advert-page .advert-upload{position:relative;flex:1;justify-content:flex-start!important;gap:12px!important}
+.advert-upload input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;clip-path:inset(50%);overflow:hidden}
+.advert-upload-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;flex:1;text-align:right}
+.advert-upload-plus{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;background:#edf0f8;border-radius:7px;color:var(--advert-ink);font-size:23px;line-height:1;font-weight:400}
+.advert-switch-form{display:flex;margin:0}.advert-page .advert-switch{background:#edf0f8!important;border-color:#dbe1ef!important}
+.advert-page :is(a,button,input,textarea,select):focus-visible,.advert-upload:focus-within{outline:2px solid #3e5b92;outline-offset:3px}
+.advert-upload-status{color:var(--advert-muted);font-size:12px;margin:0 0 12px;line-height:1.8}.advert-upload-status:empty{display:none}
+.advert-layout{align-items:start}.advert-layout-single{grid-template-columns:minmax(0,850px);justify-content:center}
+body.enterprise-ui .advert-page :is(.advert-fields,.advert-preview){min-width:0;margin:0;padding:0;border:1px solid #e8ebf3;border-radius:var(--advert-radius);box-shadow:0 6px 24px #1c2b4a0b;overflow:hidden;min-height:650px}
+.advert-page .advert-preview{position:sticky;top:100px;height:calc(100vh - 200px);height:calc(100dvh - 200px);min-height:650px;max-height:1100px;display:flex}
+.advert-preview iframe{width:100%;height:100%;border:0;display:block;flex:1;min-width:0;background:#f7f8ff}
+.advert-preview-empty{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;padding:32px;text-align:center;color:#667085;gap:14px}
+.advert-preview-icon{display:grid;place-items:center;width:76px;height:76px;border:1px solid #e0e5f0;border-radius:22px;background:#fff;color:#8493b2}.advert-preview-icon svg{width:34px;height:34px;stroke-width:1.4}
+.advert-preview-empty strong{font-size:14px;font-weight:500;color:#4c5870}.advert-preview-empty p{font-size:12px;margin:0}
+.advert-lead-empty{min-height:650px}
+/* Compact right-hand review form. Native inputs scroll long single-line values. */
+.advert-row-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 16px;background:transparent}
+.advert-row-header .advert-nav{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid #dfe7f3;border-radius:13px;background:#edf2fa}
+body.enterprise-ui .advert-page .advert-row-control{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:40px;min-height:40px;margin:0;padding:0;border:1px solid #cdd9ed;border-radius:10px;background:#fff;color:#3e5b92;box-shadow:0 2px 4px #29466f0a;font:500 25px/1 sans-serif;direction:ltr;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+body.enterprise-ui .advert-page .advert-next{background:#3e5b92;color:#fff;border-color:#3e5b92}
+body.enterprise-ui .advert-page .advert-row-control:not(:disabled):hover{background:#dce7f8;color:#284b81;transform:translateY(-1px)}
+body.enterprise-ui .advert-page .advert-next:not(:disabled):hover{background:#304c80;color:#fff}
+body.enterprise-ui .advert-page .advert-row-control:disabled{opacity:.32;cursor:default;box-shadow:none}
+.advert-row-position{display:flex;align-items:center;justify-content:center;gap:6px;min-width:68px;padding:0 3px;color:#75839b;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr}
+.advert-row-position strong{font-size:15px;font-weight:600;color:#294a80}.advert-row-divider{color:#a5b1c5}
+.advert-row-title{min-width:0}.advert-row-title label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+body.enterprise-ui .advert-page .advert-row-title .advert-field{display:block}
+body.enterprise-ui .advert-page .advert-row-title :is(input,.advert-field-value){height:44px;min-height:44px;padding:10px 8px;border-color:#e0e6f0;background:#ffffffa8;font-size:12px;font-weight:600}
+body.enterprise-ui .advert-page .advert-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:10px 16px;margin:0;border:1px solid #167479;border-radius:11px;background:#167479;color:#fff;font:inherit;font-size:12px;font-weight:600;line-height:1.8;box-shadow:0 3px 7px #16747918;cursor:pointer}
+body.enterprise-ui .advert-page .advert-primary:hover{background:#105f64;border-color:#105f64}
+body.enterprise-ui .advert-page .advert-send-all{width:auto;min-width:105px;padding:10px 12px;white-space:nowrap}
+.advert-page .advert-send-all svg{width:16px;height:16px}
+body.enterprise-ui .advert-page button:disabled{cursor:default;opacity:.5}
+.advert-fields-body{padding:0 16px 16px}.advert-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px var(--advert-pair-gap);margin:0 0 12px}
+.advert-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px var(--advert-pair-gap)}
+body.enterprise-ui .advert-page .advert-field{display:grid;grid-template-columns:var(--advert-label-width) minmax(0,1fr);gap:4px;align-items:center;min-width:0}
+body.enterprise-ui .advert-page .advert-field label{display:flex;align-items:center;justify-content:flex-end;text-align:left;align-self:stretch;margin:0;color:#626e81;font-size:11px;font-weight:500;line-height:1.6;white-space:nowrap}
+body.enterprise-ui .advert-page .advert-field :is(input,textarea,.advert-field-value){box-sizing:border-box;width:100%;min-width:0;height:44px;min-height:44px;border:1px solid #d5dce8;border-radius:9px;background:#fff;color:#303948;padding:10px;margin:0;font:inherit;font-size:12px;line-height:22px;box-shadow:none;resize:none}
+.advert-page .advert-field-value{white-space:nowrap;overflow:auto;scrollbar-width:thin}
+.advert-page .advert-field :disabled{background:#ffffff80;border-color:#e2e6ef;color:#98a0b0;opacity:1}
+.advert-field-grid>.advert-group-title{grid-column:1/-1}
+body.enterprise-ui .advert-page .advert-group-title{margin:8px 0 2px;padding:0;border:0;color:#3e5b92;font-size:12px;font-weight:600;line-height:1.8}
+.advert-page .advert-review-hint{text-align:center;margin:14px 0 0}
+.advert-page .advert-hint{font-size:11px;color:var(--advert-muted);line-height:1.9}
+.advert-page .advert-footer{padding:16px;border-top:1px solid var(--advert-line);background:#edf0f54d;margin:0}
+.advert-page .advert-items{margin:0 0 12px;padding:0;border:0}.advert-items-scroll{overflow:auto;border:1px solid var(--advert-line);border-radius:10px;max-height:380px;scrollbar-width:thin}
+.advert-items table{width:100%;min-width:530px;border-collapse:separate;border-spacing:0;font-size:11px;margin:0;background:#fff}
+.advert-items td{padding:9px 8px;white-space:normal;text-align:right;border:0;border-bottom:1px solid #e9edf3;vertical-align:middle;line-height:1.8;max-width:230px;overflow-wrap:anywhere}
+.advert-items td:first-child{color:#71819b;text-align:center;width:25px}.advert-items td:nth-child(5){white-space:nowrap;direction:ltr;text-align:center;font-size:10px}.advert-items td:last-child{min-width:110px;font-size:10px;color:#637088}
+.advert-items tbody tr:nth-child(even){background:#f3f6fb}.advert-items tbody tr:last-child td{border-bottom:0}.advert-items .advert-item-name{min-width:145px}
+.advert-page .advert-table-note{padding:8px 10px;border-radius:8px;background:#fff7e6;color:#825d1c;font-size:11px;margin:0 0 8px}
+.advert-referral :is(select,textarea){box-sizing:border-box;width:100%;min-height:44px;padding:10px;border:1px solid #d5dce8;border-radius:9px;background:#fff;color:#303948;font:inherit;font-size:12px}
+.advert-referral label{display:block;font-size:11px;margin:0 0 6px}
+.advert-state{display:flex;align-items:center;gap:8px;font-size:11px;color:#637088;margin:0 0 14px}.advert-state svg{width:15px;height:15px}.advert-notes{margin:0 0 18px}.advert-notes p{border-right:2px solid #b2bfd7;padding-right:10px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.advert-referral h2{margin-bottom:18px!important}.advert-referral select{margin-bottom:15px!important}.advert-referral textarea{margin-bottom:10px!important}.advert-referral .advert-hint{margin-bottom:12px}
+@media(max-width:1100px){.advert-heading,.advert-layout{grid-template-columns:minmax(0,1fr)}.advert-heading{gap:14px}.advert-page .advert-preview{position:static;height:720px;min-height:500px;max-height:none}.advert-page .advert-fields{min-height:480px}.advert-lead-empty{min-height:480px}}
+@media(min-width:1101px) and (max-width:1450px){.advert-page{--advert-label-width:92px;--advert-pair-gap:22px}.advert-row-header{gap:7px;padding-inline:12px}}
+@media(max-width:600px){.advert-toolbar{gap:7px}.advert-row-header{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px}.advert-row-title{grid-column:1/-1;grid-row:2}.advert-field-grid,.advert-intro{grid-template-columns:minmax(0,1fr)}.advert-fields-body{padding-inline:12px}.advert-page .advert-preview{height:600px}.advert-upload-form{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.advert-page *{transition:none!important}}
+/* Keep the full form-conversion label and file name usable beside the standard Back. */
+.advert-toolbar [data-mode-switch],.advert-toolbar [data-extract-form] button{font-size:12px;padding:9px 11px;white-space:normal;line-height:1.6}.advert-toolbar [data-mode-switch] svg,.advert-toolbar [data-extract-form] svg{display:none}
+@media(min-width:1001px) and (max-width:1450px){.advert-toolbar{grid-template-columns:112px minmax(0,1fr)}.advert-toolbar>[data-mode-switch],.advert-toolbar>[data-extract-form]{grid-column:1/-1;justify-self:end}}
+@media(max-width:600px){.advert-toolbar{grid-template-columns:112px minmax(0,1fr)}.advert-toolbar>[data-mode-switch],.advert-toolbar>[data-extract-form]{grid-column:1/-1;justify-self:end}}
+
+body.enterprise-ui .advert-row-header .advert-row-title .advert-field :is(input,.advert-field-value){height:44px;min-height:44px;font-weight:600;white-space:nowrap;resize:none}
+
+/* CEO selection stays directly below paging and uses its exact column width. */
+.advert-page{--advert-pager-width:166px}
+.advert-row-header{grid-template-columns:var(--advert-pager-width) minmax(0,1fr) auto}
+.advert-row-header .advert-nav{box-sizing:border-box;width:var(--advert-pager-width);justify-content:space-between}
+.advert-ceo-command{display:grid;grid-template-columns:var(--advert-pager-width) minmax(0,1fr);align-items:center;gap:6px 10px;margin:-4px 16px 10px;padding:0}
+body.enterprise-ui .advert-page .advert-ceo-command input{box-sizing:border-box;width:100%;min-width:0;height:44px;min-height:44px;margin:0;padding:10px 12px;border:1px solid #d5dce8;border-radius:10px;background:#fff;color:#303948;font:inherit;font-size:12px;line-height:22px}
+body.enterprise-ui .advert-page .advert-ceo-command input:read-only{background:#edf5f2;color:#426458}
+.advert-command-status{grid-column:1/-1;margin:0;color:#426458;font-size:11px;line-height:1.8}.advert-command-status:empty{display:none}
+.advert-command-status[data-error=true]{color:#a63b45}
+.advert-source{margin:0 16px 12px;color:#667085;font-size:11px;overflow-wrap:anywhere}
+.advert-lead-preparation h2{margin:14px 0 6px;font-size:12px;color:#3e5b92}.advert-lead-preparation p{margin:0;font-size:11px;color:#667085}
+@media(min-width:1101px) and (max-width:1450px){.advert-ceo-command{margin-inline:12px;column-gap:7px}}
+@media(max-width:600px){.advert-row-header{grid-template-columns:minmax(0,1fr) auto}.advert-ceo-command{margin-inline:12px;grid-template-columns:var(--advert-pager-width) minmax(0,1fr);gap:6px}.advert-ceo-command .advert-primary{padding-inline:6px}}
+
+/* One toolbar row: the status sits physically to the right of conversion. */
+.advert-heading{grid-template-columns:auto minmax(0,1fr)}
+.advert-toolbar{grid-template-columns:112px minmax(140px,.85fr) minmax(0,1.5fr)}
+.advert-mode-tools{display:flex;align-items:center;gap:12px;direction:ltr;min-width:0}
+.advert-mode-tools>.advert-switch,.advert-mode-tools>.advert-switch-form{flex:0 1 auto;min-width:0;max-width:230px}
+.advert-mode-tools .advert-upload-status{flex:1;min-width:0;margin:0;text-align:right;direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.8}
+body.enterprise-ui .advert-mode-tools .advert-switch{height:44px;min-height:44px;padding-block:4px;line-height:1.35}
+.advert-layout{align-items:stretch}
+.advert-page .advert-preview{position:relative;top:auto;height:auto;max-height:none;align-self:stretch;flex-direction:column}
+.file-preview-toolbar{padding:12px 16px;border-bottom:1px solid var(--advert-line);flex:0 0 auto;background:#f7f8ff}
+.file-preview-toolbar label{display:flex;align-items:center;gap:10px;margin:0;font-size:12px;color:#626e81}
+.file-preview-toolbar select{flex:1;min-width:0;width:100%;height:44px;box-sizing:border-box;padding:8px 10px;border:1px solid #d5dce8;border-radius:9px;background:#fff;color:#303948;font:inherit}
+.file-preview-surface{position:relative;display:flex;flex:1 1 0;min-height:0;min-width:0}
+.advert-preview .file-preview-surface iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0}
+.file-preview-surface .advert-preview-empty{box-sizing:border-box;flex:1;min-height:0}
+.advert-heading>.portal-back{justify-self:end}
+@media(max-width:1100px){.advert-heading{grid-template-columns:minmax(0,1fr)}.advert-layout:not(.advert-layout-single){grid-auto-rows:1fr}.advert-page .advert-preview{height:auto;min-height:650px}}
+@media(max-width:600px){.advert-toolbar{grid-template-columns:112px minmax(0,1fr)}.advert-mode-tools{grid-column:1/-1}.advert-mode-tools .advert-upload-status{font-size:11px}.file-preview-toolbar{padding:10px 12px}}
+
+/* Saved advert review: a compact header, balanced cards and quiet row controls. */
+.advert-review-page .advert-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-block:0 16px}
+.advert-review-page .advert-heading-title{display:flex;align-items:center;gap:14px;min-width:0}
+.advert-review-page .advert-heading h1{font-size:24px;line-height:1.6}
+.advert-review-page .advert-batch-caption{display:flex;align-items:center;gap:10px;font-size:12px;color:#667085}
+.advert-review-page .advert-done-label{padding:4px 10px;border-radius:20px;background:#e6f4ee;color:#17654d}
+.advert-review-page .advert-toolbar{display:flex;gap:10px;align-items:center}
+.advert-review-page .advert-finish-form{margin:0}
+body.enterprise-ui .advert-review-page .advert-finish{background:#176b58;color:#fff;border-color:#176b58;padding-inline:20px;font-weight:600;box-shadow:0 3px 8px #176b5818}
+body.enterprise-ui .advert-review-page .advert-finish:hover{background:#125341;border-color:#125341}
+.advert-review-page .advert-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.advert-review-page .advert-layout-single{grid-template-columns:minmax(0,950px)}
+body.enterprise-ui .advert-review-page :is(.advert-fields,.advert-preview){border-color:#e0e6ee;background:#fff;box-shadow:0 4px 18px #24364e08;border-radius:14px}
+.advert-review-page .advert-row-header{padding:14px 16px 10px;gap:12px;background:#f4f7fb}
+.advert-review-page .advert-row-header .advert-nav{border-color:#dbe3ee;background:#fff;padding:3px;border-radius:10px}
+body.enterprise-ui .advert-review-page .advert-row-control{width:34px;flex-basis:34px;height:34px;min-height:34px;font-size:20px;border:0;border-radius:7px;box-shadow:none;background:#edf2f9;color:#3e5b92}
+body.enterprise-ui .advert-review-page .advert-row-control:not(:disabled):hover{background:#dce7f8;transform:none;color:#284b81}
+body.enterprise-ui .advert-review-page .advert-row-control:disabled{opacity:.3}
+.advert-review-page .advert-row-position{min-width:72px;font-size:12px}.advert-review-page .advert-row-position strong{font-size:14px}
+body.enterprise-ui .advert-review-page .advert-row-title .advert-field-value{background:transparent;border-color:transparent;font-size:13px;padding-inline:0}
+.advert-review-page .advert-ceo-command{margin:0 0 16px;padding:0 16px 14px;gap:8px 12px;background:#f4f7fb}
+body.enterprise-ui .advert-review-page .advert-ceo-command .advert-primary{background:#e2f1ed;border-color:#b9d9cf;color:#17654d;box-shadow:none;min-height:40px}
+body.enterprise-ui .advert-review-page .advert-ceo-command .advert-primary:hover{background:#d0e7de}
+body.enterprise-ui .advert-review-page .advert-ceo-command input{height:40px;min-height:40px;background:#fff}
+.advert-review-page .advert-fields-body{padding-top:2px}
+.advert-review-page .advert-group-title{background:#f4f7fb;padding:5px 9px!important;border-radius:6px;margin-block-start:12px!important}
+.advert-review-page .advert-footer{padding-block:12px;background:#fafbfd}.advert-review-page .advert-state:last-child{margin:0}
+@media(max-width:1100px){.advert-review-page .advert-layout{grid-template-columns:minmax(0,1fr)}.advert-review-page .advert-heading{flex-wrap:wrap}.advert-review-page .advert-toolbar{margin-inline-start:auto}}
+@media(max-width:600px){.advert-review-page .advert-heading-title{gap:10px;flex-wrap:wrap}.advert-review-page .advert-row-header{grid-template-columns:var(--advert-pager-width) minmax(0,1fr)}.advert-review-page .advert-row-title{grid-column:1/-1;grid-row:2}.advert-review-page .advert-ceo-command{grid-template-columns:minmax(110px,auto) minmax(0,1fr);padding-inline:12px}}

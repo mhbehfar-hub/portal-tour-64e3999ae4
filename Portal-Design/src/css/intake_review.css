@@ -1,0 +1,26 @@
+/* Review is a bounded desktop workspace, not a document below a long form. */
+body:has([data-intake-review]){overflow:hidden}
+body:has([data-intake-review]) .sidebar{display:none!important}
+body:has([data-intake-review]) main{width:100%;height:calc(100dvh - 82px);padding:12px 18px!important;display:flex;flex-direction:column;min-height:0}
+body:has([data-intake-review]) .page-footer{display:none}
+.intake-review-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none;margin-bottom:10px;min-height:48px}
+.enterprise-ui .intake-review-header h1{font-size:18px;margin:0}.intake-review-header a,.intake-review-header small{font-size:11px}.intake-review-header small{display:block;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.intake-review-header strong{font-size:12px}
+.intake-review-workspace{display:grid!important;direction:rtl;grid-template-columns:minmax(340px,.92fr) minmax(340px,1.28fr)!important;gap:14px;align-items:stretch;flex:1;min-height:0;height:0}
+.intake-review-fields{grid-column:1;grid-row:1;min-width:0;min-height:0;background:white;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.intake-field-tabs{display:flex;gap:4px;flex:none;padding:6px;border-bottom:1px solid var(--line)}.enterprise-ui .intake-field-tabs button{flex:1;min-height:34px;font-size:12px;padding:5px;color:var(--muted);background:transparent;border-bottom:2px solid transparent;border-radius:0}.enterprise-ui .intake-field-tabs button[aria-pressed=true]{color:var(--blue);border-color:var(--orange);background:#f6f7fa}
+#intake-review-form{display:flex;flex-direction:column;min-height:0;flex:1;margin:0}
+.intake-fields-scroll{overflow:auto;min-height:0;flex:1;padding:12px 14px;overscroll-behavior:contain}
+.enterprise-ui .intake-review-fields .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.enterprise-ui .intake-review-fields label{font-size:12px;margin-bottom:3px;line-height:1.6}
+.enterprise-ui .intake-review-fields input:not([type=checkbox]),.enterprise-ui .intake-review-fields select,.enterprise-ui .intake-review-fields textarea{width:100%;box-sizing:border-box;min-height:34px;padding:5px 8px;font-size:13px;line-height:1.7}
+.intake-field-subject,.intake-field-summary,.intake-field-routing_target{grid-column:1/-1}
+.enterprise-ui .intake-field-summary textarea{height:65px;min-height:54px;resize:vertical}.intake-routing-note{font-size:12px;margin-top:7px}.intake-routing-note summary{cursor:pointer;color:var(--blue)}
+.intake-review-submit{flex:none;padding:9px 14px;background:#fafbfc;border-top:1px solid var(--line)}.enterprise-ui .intake-confirm{display:flex;align-items:center;gap:8px}.intake-review-submit button{width:100%;font-size:13px}.intake-review-submit small{display:block;font-size:10px;line-height:1.65;margin-top:5px;color:var(--muted)}
+.intake-body-panel{display:flex;flex-direction:column;gap:7px}.intake-body-panel textarea{flex:1;min-height:150px!important;resize:none!important}.intake-body-panel small{font-size:11px;color:var(--muted)}
+.intake-review-document{grid-column:2;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:#e5e8ec;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.intake-page-actions{display:flex;gap:6px;align-items:center;padding:9px;flex-wrap:wrap;background:white;flex:none;font-size:12px}.enterprise-ui .intake-page-actions button{min-height:30px;padding:4px 9px;font-size:12px}.intake-page-actions a{margin-inline-start:auto;font-size:11px}.intake-page-actions output{font-size:11px;min-width:32px;text-align:center}
+.intake-page-canvas{overflow:auto;min-height:0;flex:1;padding:12px;direction:ltr;overscroll-behavior:contain}.intake-page-canvas img{display:block;max-width:none;height:auto;margin:0 auto;background:white;box-shadow:0 2px 12px #26344520}
+#intake-preview-state{font-size:11px;margin:0;padding:3px 10px;color:var(--muted);flex:none}#intake-warning,#intake-connection{font-size:11px;padding:8px;margin:0;border-bottom:1px solid var(--line);background:#fff5ea;max-height:65px;overflow:auto;flex:none}
+body.intake-focus .topbar{display:none}body.intake-focus main{height:100dvh!important}
+@media(max-height:760px){.intake-review-header{min-height:38px;margin-bottom:6px}.intake-fields-scroll{padding:8px 12px}.enterprise-ui .intake-review-fields .form-grid{gap:5px 10px}.enterprise-ui .intake-review-fields input:not([type=checkbox]),.enterprise-ui .intake-review-fields select{min-height:31px;padding:3px 7px}.enterprise-ui .intake-field-summary textarea{height:50px;min-height:45px}.intake-review-submit{padding:6px 12px}}
+@media(max-width:760px){body:has([data-intake-review]) main{height:calc(100dvh - 70px);overflow:auto}.intake-review-workspace{min-width:700px;min-height:550px}.intake-review-header{min-width:700px}.intake-review-header small{max-width:220px}}

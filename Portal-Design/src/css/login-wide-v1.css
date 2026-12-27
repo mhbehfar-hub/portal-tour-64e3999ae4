@@ -1,0 +1,25 @@
+/* Isolated to the public login form; authenticated pages keep their theme. */
+body.core-login-page{margin:0;overflow-x:hidden;min-height:100vh;min-height:100svh;background:#253745!important;color:#fff}
+body.core-login-page .topbar,body.core-login-page .sidebar,body.core-login-page .page-footer{display:none!important}
+body.core-login-page .shell{position:relative;z-index:1;display:block!important;margin:0!important;padding:0!important;min-height:100vh}
+body.core-login-page #main-content{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;flex-direction:column;min-height:100vh;min-height:100svh;width:100%!important;max-width:none!important;margin:0!important;padding:32px 20px!important;background:transparent!important}
+.core-login-screen.card.login{box-sizing:border-box;width:min(420px,100%);max-width:420px!important;margin:0!important;padding:32px!important;border:1px solid transparent!important;border-radius:20px!important;background:linear-gradient(135deg,rgba(255,255,255,.70),rgba(255,255,255,.46) 60%,rgba(255,255,255,.60))!important;box-shadow:0 24px 70px #0d172d40!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#17212b!important;text-align:right}
+.core-login-screen h1{text-align:center;margin:0 0 12px;color:#17212b!important;font-size:25px}
+.core-login-screen .muted{color:#303b4c!important;font-size:13px;line-height:1.9;text-align:center;margin-bottom:24px}
+.core-login-screen form p{margin:0 0 18px}
+.core-login-screen label{display:block;color:#17212b!important;margin-bottom:8px}
+.core-login-screen input:not([type=hidden]){box-sizing:border-box;width:100%;min-height:48px;border:1px solid #cfd3da!important;border-radius:9px;background:rgba(255,255,255,.84)!important;color:#17212b!important;padding:10px 12px;font:inherit}
+.core-login-screen input:focus-visible{outline:3px solid #191970;outline-offset:3px}
+.core-login-screen .core-login-actions{display:flex;justify-content:center;margin-top:24px}
+.core-login-screen .core-login-actions button{width:148px!important;min-height:46px;margin:0!important;float:none!important;border:1px solid #747f94;border-radius:9px;background:#191970!important;color:#fff!important;font:inherit;font-weight:700;cursor:pointer}
+.core-login-screen button:hover{filter:brightness(1.12)}
+.core-login-screen button:focus-visible{outline:3px solid #191970;outline-offset:4px}
+.core-login-screen .errorlist{color:#963d3d;background:#fff0f0;padding:12px 24px;border-radius:8px;line-height:1.8}
+@media(max-width:700px){body.core-login-page{background-position:center;background-attachment:scroll}.core-login-screen.card.login{padding:26px 22px!important;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.60))!important}}
+
+@supports not ((backdrop-filter:blur(18px)) or (-webkit-backdrop-filter:blur(18px))){.core-login-screen.card.login{background:rgba(255,255,255,.94)!important}}
+@media(prefers-reduced-transparency:reduce){.core-login-screen.card.login{background:#f4f5f8!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* A native image layer keeps format selection and PNG fallback explicit. */
+.core-login-background{position:fixed;inset:0;z-index:0;display:block;overflow:hidden;pointer-events:none}
+.core-login-background img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}

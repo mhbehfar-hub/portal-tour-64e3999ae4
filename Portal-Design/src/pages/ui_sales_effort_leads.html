@@ -1,0 +1,122 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main id="main-content">
+<dialog id="sale-picker" dir="rtl">
+  <header><h2 id="sale-picker-title">انتخاب سند برای فرصت</h2>
+  <section><button type="button">بستن</button></section></header>
+  <div></div>
+</dialog>
+<dialog id="quote-picker" dir="rtl">
+  <header><h2 id="quote-picker-title">جستجو و انتخاب فرصت</h2>
+  <section><button aria-label="بستن جستجوی فرصت" type="button">بستن</button></section></header>
+  <div></div>
+</dialog>
+<dialog id="quote-summary">
+  <header><h2 id="quote-summary-label">گزارش تطبیق پیشنهادهای مالی و فرصت‌ها</h2>
+  <section><button aria-label="بستن گزارش" type="button">بستن</button></section></header>
+  <section></section>
+</dialog>
+<div>
+  <header class="sales-title">
+    <h1>پروندهٔ نمونه</h1>
+    <div class="sales-title-actions">
+      
+      
+
+      
+    </div>
+  </header>
+  
+  <section class="card letter-filters">
+  <section id="opportunity-search" role="search">
+    
+    
+    
+    <div class="filter-row">
+      
+      
+      
+      
+      <div class="date-range">
+  <div class="date-filter"><label class="filter-label" for="id_date_from">از تاریخ</label><input id="id_date_from" name="date_from" aria-label="از تاریخ" value="" type="text" autocomplete="off"></div>
+  <div class="date-filter"><label class="filter-label" for="id_date_to">تا تاریخ</label><input id="id_date_to" name="date_to" aria-label="تا تاریخ" value="" type="text" autocomplete="off"></div>
+</div>
+
+      <div class="search-row">
+        <label for="sales-q" class="keyword-label">کلیدواژه</label>
+        <input id="sales-q" name="q" value="" placeholder="موضوع، شماره یا مشتری…" type="search" autocomplete="off">
+        <button type="button">جستجو</button>
+      </div>
+      
+    </div>
+    <div class="filter-toolbar">
+      
+      <div class="preference-actions">
+        
+        <a class="text-action" role="link" tabindex="0">پاک کردن فیلترها</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+    <nav class="effort-tabs" aria-label="دسته‌بندی فروش">
+      <div>
+        <a aria-current="page" role="link" tabindex="0">سرنخ‌ها</a><a role="link" tabindex="0">فرصت‌ها</a><a role="link" tabindex="0">پیش‌فاکتورها</a><a role="link" tabindex="0">فروش</a>
+      </div>
+      
+      <span class="effort-feedback" role="status"></span>
+    </nav>
+  
+  <section aria-label="نتایج جست‌وجو">
+    
+
+    
+    
+      
+      <table class="sales-table opportunity-rows effort-rows" data-document-list="sales-effort-leads">
+        <thead><tr>
+          <th class="opportunity-row-index">ردیف</th><th class="opportunity-row-company" aria-label="شرکت مرتبط"></th>
+          
+          <th aria-label="شروع"></th><th class="effort-date">تاریخ ثبت</th><th>شماره درخواست</th><th>متقاضی</th>
+          
+          <th class="effort-subject">موضوع درخواست</th><th>وضعیت</th>
+        </tr></thead>
+        <tbody>
+        
+          <tr>
+            <td class="opportunity-row-index"><a aria-label="مشاهدهٔ تجهیزات نمونه" role="link" tabindex="0">۱</a></td>
+            <td class="opportunity-row-company"><span class="company-mark" title=""></span>
+</td>
+            
+            <td>آگهی</td>
+            
+            <td class="letter-date"><bdi dir="ltr">—</bdi></td>
+            <td><bdi dir="ltr">۱۲۳</bdi></td>
+            
+            <td>مشتری نمونه</td>
+            <td>تجهیزات نمونه</td>
+            <td>—</td>
+          </tr>
+        
+        </tbody>
+      </table>
+      
+      
+      
+    
+  </section>
+</div>
+</main>

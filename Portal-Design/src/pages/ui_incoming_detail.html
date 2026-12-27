@@ -1,0 +1,87 @@
+
+
+
+
+
+
+
+
+
+
+<main id="main-content"><div class="letter-request incoming-page incoming-entry-page incoming-readonly"><header class="incoming-heading incoming-registration-heading"><div class="portal-form-heading"><h1 class="letter-direction-label"><span class="letter-heading-mark"><b>شرکت نمونه</b></span>
+
+
+نامه وارده</h1><span class="portal-form-context" hidden=""><strong dir="auto"></strong><span dir="auto"></span></span>
+</div>  <div class="incoming-heading-actions incoming-upload-panel">
+    <a class="incoming-back portal-back" role="link" tabindex="0">بازگشت</a>
+    <div class="incoming-upload-control">
+      <p class="incoming-upload-note" role="status"></p>
+      <label class="incoming-upload" for="incoming-original"><span class="incoming-upload-plus">+</span><span class="incoming-original-name" dir="auto">بارگذاری نامه</span><input id="incoming-original" name="original_file" aria-label="بارگذاری نامه" type="file" autocomplete="off" disabled=""></label>
+      <button class="secondary incoming-add" hidden="" type="button">تلاش دوبارهٔ بارگذاری</button><button class="secondary incoming-add" hidden="" type="button">خواندن دوباره</button>
+    </div>
+  </div>
+</header><div class="incoming-layout"><section class="card incoming-fields">
+<div class="incoming-fields-body">
+<div class="incoming-company-row"><fieldset class="incoming-company" aria-label="انتخاب شرکت"><div class="request-companies"><label class="request-company"><input name="company" value="DEMO" aria-label="نمونه" type="radio" autocomplete="off" disabled=""><b>شرکت نمونه</b></label></div></fieldset></div>
+<div class="incoming-field incoming-sender"><label for="id_sender">نام فرستنده</label><div class="incoming-field-value"><select id="id_sender" name="sender" aria-label="نام فرستنده" autocomplete="off" disabled=""><option>واحد ارسال</option><option>گزینهٔ دوم</option></select></div></div>
+<div class="incoming-pair incoming-addressee"><div class="incoming-field"><label for="id_related_unit">واحد مخاطب</label><div class="incoming-field-value"><select id="id_related_unit" name="related_unit" aria-label="واحد مخاطب" autocomplete="off" disabled=""><option>انتخاب کنید</option><option>گزینهٔ دوم</option></select></div></div><div class="incoming-field"><label for="id_related_person">نام همکار</label><div class="incoming-field-value"><select id="id_related_person" name="related_person" aria-label="نام همکار" autocomplete="off" disabled=""><option>انتخاب کنید</option><option>گزینهٔ دوم</option></select></div></div></div>
+<div class="incoming-field"><label for="id_subject">موضوع نامه</label><div class="incoming-field-value"><input id="id_subject" name="subject" aria-label="موضوع نامه" value="درخواست تأمین تجهیزات" type="text" autocomplete="off" disabled=""></div></div>
+<div class="incoming-field incoming-summary"><label for="id_summary">خلاصه نامه</label><div class="incoming-field-value"><textarea rows="4" id="id_summary" name="summary" aria-label="خلاصه نامه" autocomplete="off" disabled="">بررسی درخواست</textarea></div></div>
+<div class="intake-receiving">
+  
+  <div class="intake-receive-field"><label for="id_receive_method">نحوه دریافت</label><input id="id_receive_method" name="receive_method" aria-label="نحوه دریافت" value="" type="text" autocomplete="off" disabled=""></div>
+  <div class="intake-receive-field" hidden=""><label for="id_messenger_service">پیام‌رسان</label><input id="id_messenger_service" name="messenger_service" aria-label="پیام‌رسان" value="" type="text" autocomplete="off" disabled=""></div>
+  <div class="intake-receive-field" hidden=""><label for="id_receive_person">نام همکار</label><input id="id_receive_person" name="receive_person" aria-label="نام همکار" value="" type="text" autocomplete="off" disabled=""><input id="id_receive_person_query" name="receive_person_query" aria-label="receive person query" value="" type="text" autocomplete="off" disabled=""></div>
+  <div class="intake-receive-field" hidden=""><label for="id_receive_email">ایمیل دریافتی</label><input id="id_receive_email" name="receive_email" aria-label="ایمیل دریافتی" value="" type="text" autocomplete="off" disabled=""></div>
+  <div class="intake-receive-field" hidden=""><label for="id_sender_number">شماره فرستنده</label><input id="id_sender_number" name="sender_number" aria-label="شماره فرستنده" value="" type="text" autocomplete="off" disabled=""></div>
+  <div class="intake-receive-field" hidden=""><label for="id_receive_system">نام سامانه‌ها</label><input id="id_receive_system" name="receive_system" aria-label="نام سامانه‌ها" value="" type="text" autocomplete="off" disabled=""></div>
+  <div class="intake-receive-field" hidden=""><label for="id_received_date">تاریخ دریافت</label><input id="id_received_date" name="received_date" aria-label="تاریخ دریافت" value="" type="text" autocomplete="off" disabled=""></div>
+  
+  <div class="intake-receive-field intake-receive-note" hidden=""><label for="id_receive_note">توضیح</label><input id="id_receive_note" name="receive_note" aria-label="توضیح" value="" type="text" autocomplete="off" disabled=""></div>
+  
+  <div class="intake-receive-notice" hidden=""><span role="status"></span><button class="secondary" hidden="" type="button">تلاش دوباره</button></div>
+</div>
+
+<section class="incoming-related-section">
+<input id="id_related_letter" name="related_letter" aria-label="related letter" value="" type="text" autocomplete="off" disabled=""><input id="id_related_opportunity" name="related_opportunity" aria-label="related opportunity" value="" type="text" autocomplete="off" disabled="">
+
+<fieldset class="request-repeat-group request-related"><legend><span>مرتبط با</span><button class="request-add-row portal-attachment-add" id="request-related-add" aria-label="افزودن پروندهٔ مرتبط" title="افزودن پروندهٔ مرتبط" type="button">+</button></legend>
+<input id="id_related_case_ids" name="related_case_ids" aria-label="related case ids" value="" type="text" autocomplete="off" disabled=""><div id="request-related-rows"><div class="request-related-row"><span class="request-related-value"><small></small> <bdi></bdi> <span>&lt;Input Id=&quot;Id_Related_Rows&quot; Name=&quot;Related_Rows&quot; Aria-Label=&quot;Related Rows&quot; Value=&quot;&quot;&gt;</span></span><button aria-label="حذف ارتباط" type="button">×</button></div></div><p id="request-related-notice" role="status" hidden=""></p>
+</fieldset>
+
+
+
+</section>
+<hr class="incoming-attachment-divider">
+<fieldset class="incoming-repeater"><legend><span>پیوست‌ها</span><button class="secondary incoming-add portal-attachment-add" aria-label="افزودن ردیف پیوست" title="افزودن ردیف پیوست" type="button">+</button></legend><div><div class="incoming-attachment"><div class="incoming-attachment-line"><span class="incoming-attachment-index" aria-label="شماره پیوست">۱۲۳</span><div class="incoming-attachment-description"><input id="incoming-description-1" name="attachment_description_1" value="توضیحات نمونه" aria-label="شرح پیوست ۱۲۳" type="text" autocomplete="off" disabled=""></div><label class="incoming-file-button" for="incoming-file-1" aria-label="بارگذاری فایل پیوست" title="بارگذاری فایل پیوست">+<input id="incoming-file-1" name="letter_file_1" type="file" autocomplete="off" disabled=""></label><bdi class="incoming-attachment-name" dir="ltr" hidden=""><span dir="auto"></span><span></span></bdi><button class="incoming-remove" aria-label="حذف پیوست" type="button">×</button></div></div>
+</div></fieldset>
+
+</div>
+<footer class="incoming-footer"><div class="incoming-comment"></div><div class="intake-entry-actions"><button name="action" value="save_draft" class="secondary" type="button">ذخیره</button><button name="action" value="register" type="button">ثبت و ارجاع</button><span class="incoming-note" role="status"></span></div></footer>
+
+
+
+</section><aside class="card incoming-preview">
+
+<p role="status" hidden=""></p>
+<button class="secondary" hidden="" type="button">تلاش دوبارهٔ نمایش پیوست</button>
+<nav class="document-toolbar" aria-label="ابزار نمایش سند">
+<span class="document-pager">
+<button aria-label="صفحهٔ قبل" title="صفحهٔ قبل" disabled="" type="button"></button>
+<output aria-label="صفحهٔ جاری از کل صفحات">—</output>
+<button aria-label="صفحهٔ بعد" title="صفحهٔ بعد" disabled="" type="button"></button>
+</span>
+<select class="document-choice" aria-label="انتخاب نامه اصلی یا پیوست" autocomplete="off" disabled=""><option value="original">نامه اصلی</option></select>
+<span class="document-zoom-tools">
+<button aria-label="کوچک‌نمایی" title="کوچک‌نمایی" type="button">−</button>
+<output aria-label="بزرگ‌نمایی">۱۰۰٪</output>
+<button aria-label="بزرگ‌نمایی" title="بزرگ‌نمایی" type="button">+</button>
+<button class="document-fit" title="نمایش کامل صفحه در کادر" type="button">تمام صفحه</button>
+</span>
+<a class="document-download" aria-label="دانلود سند" title="دانلود سند" role="link" tabindex="0"></a>
+<button class="document-print" aria-label="چاپ سند" title="چاپ سند" disabled="" type="button"></button>
+</nav>
+
+
+
+<div><p>اصل نامه بارگذاری نشده است.</p></div></aside></div></div></main>
